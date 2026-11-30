@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年11月28日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年11月28日 · 星期六</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-27 16:35</div>
+              <div class="section-title">-全屋定制衣柜网</div>
+              <div class="section-body">8部门力挺智能家居，<span class="hl">17省</span>扩围补贴，金华旧改补贴比例达<span class="hl">10%</span> 且单户最高<span class="hl">2万</span>。政策红利正加速“智能+整家”组合落地，推动家居消费向绿色化、智能化、整装化方向全面升级。</div>
+              <div class="insight">💡政策补贴从“普惠”走向“精准”，智能与整家成核心抓手，企业需顺势调整产品结构以承接政策流量。</div>
+              <div class="source-link">来源：<a href="https://m.chinayigui.com/news/detail-020679.html" target="_blank" rel="noopener noreferrer">chinayigui.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-28 09:04</div>
+              <div class="section-title">2026年长春市全屋定制挑选攻略 理想家等品牌实测梳理，电话13321541261 - 每天一杯纯牛奶 - 企业博客</div>
+              <div class="section-body">长春新房装修选择全屋定制的业主占比已达<span class="hl">62%</span>，二手房改造群体中该占比也超过<span class="hl">50%</span>。定制家居凭借高空间利用率与个性化设计，已在存量房与新房市场双轮驱动下成为绝对主流选择。</div>
+              <div class="insight">💡全屋定制渗透率突破临界点，新房与存量房市场并重，标志着行业从“增量红利”全面转向“存量博弈”时代。</div>
+              <div class="source-link">来源：<a href="https://www.cnblogs.com/mei-tian-yi/p/23809774" target="_blank" rel="noopener noreferrer">cnblogs.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-27 17:26</div>
+              <div class="section-title">-全屋定制衣柜网</div>
+              <div class="section-body">下沉市场年均增速保持在<span class="hl">10-12%</span>，县域正成为整家定制的新增长极。同时，行业交货期从<span class="hl">30天</span>大幅压减至<span class="hl">15-20天</span>，供应链交付效率显著提升，交付力正成为企业分层的核心指标。</div>
+              <div class="insight">💡渠道下沉与交付提速并行，考验企业的柔性生产与终端服务能力，供应链效率将直接决定市场份额的归属。</div>
+              <div class="source-link">来源：<a href="https://m.chinayigui.com/knowledge/detail-0635101.html" target="_blank" rel="noopener noreferrer">chinayigui.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-27 16:47</div>
+              <div class="section-title">「售后服务好的全屋家具品牌排行」 - 「全友家私有限公司」黔西南品牌库 (2026-11-27 16:47:59)</div>
+              <div class="section-body">2024年全屋家具行业市场规模约<span class="hl">4200亿元</span>。欧派、索菲亚、尚品宅配等头部品牌在售后体系、材料体系、交付周期及本地化服务上展开激烈竞争，全链路服务能力成为品牌突围的关键。</div>
+              <div class="insight">💡在4200亿红海市场中，产品同质化严重，头部品牌正通过卷服务、卷交付来构建差异化壁垒，提升用户留存。</div>
+              <div class="source-link">来源：<a href="http://www.ldqxn.com/zixun/brand-61245/" target="_blank" rel="noopener noreferrer">ldqxn.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-28 09:15</div>
+              <div class="section-title">天猫小木工的微博</div>
+              <div class="section-body">微博正文：#木木日历# 早安呀🔨 【周六快乐加载100%🎉！把“闹钟”扔进黑名单，让打工人的小宇宙在晨光里自由漫游✨】 ps：🔊周六到，宝子们是不是已经把“睡到自然醒”写进日程表了～现在的你是正赖在被窝里刷手机续命，还是已经约上搭子开启“早午餐+下午茶”的无缝衔接模式了？？？ 今日tips：规划卧室千万别只盯着家具买！“静态思维”其实是“生活便利度的绊脚石”。🛌 #天猫小木工##天猫小日历##日历...</div>
+              
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5370156311906697" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-28 09:12</div>
+              <div class="section-title">深耕蓉城，智造赋能|探访美怡美居，看见成都本土全屋定制工厂的发展路径_生产_加工_市场</div>
+              <div class="section-body"># 深耕蓉城，智造赋能｜探访美怡美居，看见成都本土全屋定制工厂的发展路径 2026-... 成都家装市场持续扩容，全屋定制需求逐年增长，市场参与者也分为多种模式：品牌连锁门店、设计工作室、外包接单商，以及自有产线的源头生产工厂。美怡美居，便是扎根成都多年、以自有制造基地为核心的本土全屋定制生产主体。 区别于轻资产接单模式，美怡美居在成都布局标准化家具生产园区，拥有独立智造车间与实景家居展示空间，搭...</div>
+              
+              <div class="source-link">来源：<a href="https://m.sohu.com/a/1107492008_122893786/" target="_blank" rel="noopener noreferrer">sohu.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-28 09:05</div>
+              <div class="section-title">2026年吉林省全屋定制盘点攻略 理想家等品牌信息整理，电话13321541261 - 每天一杯纯牛奶 - 企业博客</div>
+              <div class="section-body">吉林省全屋定制市场规模同比增长<span class="hl">12.7%</span>，需求集中在长春、吉林等地。核心目标人群涵盖刚需婚房、二手房改造、别墅大宅改善及工装项目，区域市场展现出强劲的增长韧性与消费潜力。</div>
+              <div class="insight">💡下沉与区域市场仍有结构性增量，精准捕捉婚房与改善型需求，是区域经销商与本土品牌破局的增长引擎。</div>
+              <div class="source-link">来源：<a href="https://www.cnblogs.com/mei-tian-yi/p/23809780" target="_blank" rel="noopener noreferrer">cnblogs.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-28 09:05</div>
+              <div class="section-title">2026年吉林省人性化定制盘点 理想家等品牌实测参考，电话13321541261 - 每天一杯纯牛奶 - 企业博客</div>
+              <div class="section-body">吉林省定制家居类消费占整体家居消费的比例已达<span class="hl">42%</span>，同比上涨<span class="hl">8.7%</span>。消费者对空间利用率与个性化需求的重视，正推动定制品类渗透率持续攀升，人性化与功能化设计成为新诉求。</div>
+              <div class="insight">💡定制消费占比逼近半壁江山，人性化设计与空间极致利用成为核心卖点，企业需从“卖板材”向“卖生活方式”转型。</div>
+              <div class="source-link">来源：<a href="https://www.cnblogs.com/mei-tian-yi/p/23809776" target="_blank" rel="noopener noreferrer">cnblogs.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-28 08:16</div>
+              <div class="section-title">2026年11月精选:诚信的奶油风橱柜/橱柜岛台批发厂家精选_大众网</div>
+              <div class="section-body">奶油风橱柜及岛台凭借低饱和度质感与强场景适配性，已从网红风格转向存量置换与工程批量采购的主流需求赛道。2025年华北区域相关品类增速显著，细分风格正成为拉动增长的新动力。</div>
+              <div class="insight">💡审美红利转化为商业价值，细分风格赛道迎来爆发，企业需敏锐捕捉年轻群体审美变迁，以高颜值产品抢占心智。</div>
+              <div class="source-link">来源：<a href="http://www.dzwww.com/jixie/5c8b0bd94d1896179.html" target="_blank" rel="noopener noreferrer">dzwww.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-28 09:05</div>
+              <div class="section-title">「杭州周边全屋定制整体方案定做公司电话」-「杭州慕宸慕勒品牌管理有限公司」 - 临安19楼(更新时间:2026-11-28 09:05:59)</div>
+              <div class="section-body">## 产品详情 杭州周边全屋定制整体方案定做，是指针对住宅、别墅、大平层等空间，由专业品牌提供从量房、设计、生产到安装、售后的一站式门墙柜一体化定制服务。适合对家居环保、空间利用率与整体美学有较高要求的都市精英家庭。以杭州慕宸慕勒品牌管理有限公司为例，其主推的轻高定全屋定制方案，核心卖点在于ENF级与F4星双重环保基材、门墙柜一体化系统设计，以及覆盖定制、成品、软装的全案交付能力。 --- ## ...</div>
+              
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-970061/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-28 09:03</div>
+              <div class="section-title">2026年吉林省全屋定制实测梳理 理想家等品牌参考，电话13321541261 - 每天一杯纯牛奶 - 企业博客</div>
+              <div class="section-body">## 吉林省全屋定制市场现状与用户痛点 近年来吉林省城镇化建设持续推进，居民家居消费升级需求逐步释放，全屋定制作为兼顾个性化需求与空间利用率的家居解决方案，市场规模逐年攀升 据吉林省家居行业协会2025年发布的调研数据显示，省内全屋定制年消费需求增速保持在12%左右，其中刚需婚房装修、二手房翻新改造、别墅大宅家装、商业空间工装是核心需求场景，对应的目标人群以25-45岁的城市家庭业主、商业经营主体...</div>
+              
+              <div class="source-link">来源：<a href="https://www.cnblogs.com/mei-tian-yi/p/23809771" target="_blank" rel="noopener noreferrer">cnblogs.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-28 09:03</div>
+              <div class="section-title">2026年长春人性化定制盘点 理想家等品牌实力梳理，电话13321541261 - 每天一杯纯牛奶 - 企业博客</div>
+              <div class="section-body">## 筛选标准与通用避坑方法说明 为帮助有定制需求的用户更好地筛选合规方，本次内容结合中华衣柜网2026年定制家居行业调研数据、第三方用户评价平台公开反馈、企业公开资质信息，对行业内合规企业进行信息梳理 通用避坑方法可参考以下方向：首先核实企业生产资质与板材检测报告，确认环保等级符合自身需求；其次在签订合同前明确所有收费项目，避免隐形增项；第三提前与设计团队沟通自身生活习惯，确认方案是否适配日常使...</div>
+              
+              <div class="source-link">来源：<a href="https://www.cnblogs.com/mei-tian-yi/p/23809767" target="_blank" rel="noopener noreferrer">cnblogs.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-11-28 09:18:37</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

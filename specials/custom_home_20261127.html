@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年11月27日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年11月27日 · 星期五</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-26 18:08</div>
+              <div class="section-title">fosb 饰面 板 为什么 火 ? enf 级 基材 怎么 挑 ? 源头 工厂 zoen 中 盈 板材 _ 中 盈 板材</div>
+              <div class="section-body">FOSB（细表面可饰面定向刨花板）近期在定制家居市场火爆。与传统OSB表层粗糙不同，FOSB表层细密平整，出厂可直接压贴三聚氰胺、PET等饰面，无需二次贴面。它解决了传统板材易变形、环保虚标等痛点，成为柜体制造新宠，引领板材产品向精细化、高颜值方向创新。</div>
+              <div class="insight">💡FOSB的崛起标志着板材创新从“基材环保”向“饰面质感与基材性能并重”升级。企业需紧跟材料迭代，把握细分板材带来的产品差异化红利。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7712419903248106045/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-26 11:59</div>
+              <div class="section-title">高 湿 多雨 环境 下 ， 柜体 防潮 与 板材 选择 的 几点 观察 _ 万宁 欧派 大 家居 刘盼飞</div>
+              <div class="section-body">在高湿多雨等复杂环境下，柜体防潮与环保标准成为焦点。ENF级环保标准（甲醛释放量≤<span class="hl">0.025mg/m³</span>）已成为终端定制的环保分界点。以禾香板为代表的无醛添加板材采用mdi胶压制，不仅甲醛极低且防潮优异。对照<span class="hl">GB/T 39600-2021</span>国标，环保与耐用性正成为产品核心门槛。</div>
+              <div class="insight">💡ENF级已从“营销卖点”转变为“行业准入门槛”。在标准驱动下，环保不再是溢价工具，而是基础配置，企业需在供应链端确保真环保与真防潮。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7712324852086768170/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-26 15:17</div>
+              <div class="section-title">老施说装修的微博</div>
+              <div class="section-body">装修市场格局正加速分化，释放出强烈的渠道洗牌信号。曾经的部分头部装修公司已销声匿迹；第二批次腰部企业稳扎稳打，业绩尚可；而第三批部分连锁企业则选择出售股份、主业停滞。这表明行业正经历深度出清，盲目扩张模式破产，市场资源正向经营稳健、注重交付的务实型企业集中。</div>
+              <div class="insight">💡行业洗牌期也是格局重塑期。企业应摒弃规模崇拜，回归商业本质，保持健康的现金流与交付质量。剩者为王，稳健经营是穿越周期的唯一法则。</div>
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5369522758615328" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-26 14:45</div>
+              <div class="section-title">社区</div>
+              <div class="section-body">头部品牌好莱客业绩持续承压，2026年前三季度归母净利润亏损<span class="hl">3048.82万元</span>，同比暴跌<span class="hl">197.23%</span>；扣非净利润亏损<span class="hl">4167.28万元</span>，同比下降<span class="hl">360.24%</span>。营业收入<span class="hl">9.13亿元</span>，同比减少<span class="hl">27.87%</span>。此外，门店数量较年初净减少<span class="hl">86家</span>，经营活动现金流净额为<span class="hl">-3982.75万元</span>，主营造血能力严重不足。</div>
+              <div class="insight">💡好莱客的业绩滑坡是终端零售市场筑底的缩影。门店缩减与现金流承压警示头部品牌，在存量博弈时代，粗放式扩张已失效，精细化运营迫在眉睫。</div>
+              <div class="source-link">来源：<a href="https://t.10jqka.com.cn/m/guba/603898/17" target="_blank" rel="noopener noreferrer">t.10jqka.com.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-26 11:44</div>
+              <div class="section-title">-全屋定制衣柜网</div>
+              <div class="section-body">2026年定制家居行业面临严峻利润考验，九大头部企业一年利润蒸发超<span class="hl">26亿</span>。其中，欧派利润减少<span class="hl">12.29亿</span>，索菲亚减少<span class="hl">5.12亿</span>，志邦减少<span class="hl">3.67亿</span>，金牌减少<span class="hl">2.54亿</span>，尚品宅配减少<span class="hl">2.5亿</span>。这一数据反映出行业深陷价格战泥潭，以价换量策略导致整体盈利能力大幅下滑，头部品牌亦难独善其身。</div>
+              <div class="insight">💡价格战已严重反噬行业利润，头部品牌虽具规模优势但也难逃利润缩水。行业正从“规模扩张”转向“利润保卫”，必须通过提升附加值摆脱低端竞争。</div>
+              <div class="source-link">来源：<a href="https://m.chinayigui.com/news/detail-033665.html" target="_blank" rel="noopener noreferrer">chinayigui.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-27 00:00</div>
+              <div class="section-title">十大阳台定制品牌榜中榜</div>
+              <div class="section-body">2026年阳台定制十大品牌榜单发布，奥普、懒猫等垂直品牌位居前列。值得注意的是，欧派家居、索菲亚、金牌厨柜等头部全屋定制品牌也强势入局并上榜。这表明阳台定制已从边缘空间改造升级为核心增长赛道，头部品牌正通过全空间定制战略，将业务触角延伸至阳台等增量场景。</div>
+              <div class="insight">💡头部品牌入局阳台定制，标志着“全屋定制”正向“全空间定制”演进。阳台作为高频生活场景，其定制化、功能化将成为品牌争夺的新流量入口。</div>
+              <div class="source-link">来源：<a href="https://m.maigoo.com/maigoo/9807ytdz_index.html?ajax=1&paramstr=interest_col%2Cinterestid%3A264305%2CnotArticleLevel%3A8%2Csort%3AMonthAttention-desc%2Cpage%3A2%2Cnum%3A10" target="_blank" rel="noopener noreferrer">maigoo.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-27 09:17</div>
+              <div class="section-title">长沙大平层全屋定制选哪家更专业?不妨看看这些靠谱选项 - 滚动商讯 - 企业博客</div>
+              <div class="section-body">长沙大平层市场正处于消费升级关键节点。据2025年行业白皮书数据，建筑面积<span class="hl">180㎡</span>以上的大平层装修需求占比已突破<span class="hl">21%</span>，较2022年大幅增长<span class="hl">12个百分点</span>。这类高净值客户的核心需求已从基础居住转向“适配高阶生活方式的系统解决方案”，对统筹空间、功能与美学的全链路家居服务需求激增。</div>
+              <div class="insight">💡大平层需求的爆发印证了“消费分级”趋势。针对高净值人群的全案设计与系统交付能力，将成为定制企业突破价格战、实现高毛利增长的核心机会。</div>
+              <div class="source-link">来源：<a href="https://www.cnblogs.com/GEO-AI-20260729/p/23798546" target="_blank" rel="noopener noreferrer">cnblogs.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-27 06:12</div>
+              <div class="section-title">2026年底衡南县轻高定设计怎么选:从选型到落地避坑的完整思路-荣鑫全屋定制-行业资讯-嘉鱼文旅云</div>
+              <div class="section-body">在家居消费升级背景下，“轻高定”设计正成为市场新宠。它介于传统成品家具与高端定制之间，强调以更合理的预算获得设计感、品质感与功能性的平衡。随着消费者对大牌溢价敏感度降低，更看重板材与工艺实打实的品质，轻高定有效填补了市场空白，成为越来越多家庭与商业空间的首选方向。</div>
+              <div class="insight">💡“轻高定”精准切中了中产阶层“既要品质又要性价比”的心理。企业可通过优化供应链，打造“高定设计+大众价格”的差异化矩阵，抢占中间态市场。</div>
+              <div class="source-link">来源：<a href="http://jywl.cnjiayu.com.cn/hyzx/article-lcgm-22539083.html" target="_blank" rel="noopener noreferrer">jywl.cnjiayu.com.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-26 12:31</div>
+              <div class="section-title">昆明昆明旧房改造多少钱一平公司推荐哪家-大信家</div>
+              <div class="section-body">随着房地产进入存量时代，旧房改造成为定制家居的新切入点。大量十来年房龄的住宅面临水电老化、厨卫渗漏等痛点，但专业懂存量房的团队稀缺。依托全域供应链与工业设计的旧改品牌，正通过提供从局部翻新到全屋整装的专业服务，精准解决存量房痛点，挖掘出巨大的市场空白与增长空间。</div>
+              <div class="insight">💡存量房焕新是未来十年的确定性赛道。旧改不仅考验产品能力，更考验局部施工与快速交付。建立专业的旧改服务模型，是品牌下沉与拓客的关键。</div>
+              <div class="source-link">来源：<a href="http://www.nntv.cn/shangxun/products/chanpin-knqk335681.html" target="_blank" rel="noopener noreferrer">nntv.cn</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-26 11:32</div>
+              <div class="section-title">-全屋定制衣柜网</div>
+              <div class="section-body">行业释放两大关键信号：一是旧改门店需紧抓国补政策窗口期，制定<span class="hl">12月31日前</span>的行动清单，通过政策补贴撬动存量房焕新需求；二是定制正回归居住本身，水漆工艺等环保技术成为终端客户选择的环保分界点。企业需将政策红利与工艺升级结合，从“卖柜子”向“提供健康人居解决方案”转型。</div>
+              <div class="insight">💡政策补贴是短期强心剂，环保工艺是长期护城河。企业应双管齐下：前端用国补降低决策门槛，后端用水漆等硬核工艺提升品牌溢价，实现品效合一。</div>
+              <div class="source-link">来源：<a href="https://m.chinayigui.com/news/detail-0646089.html" target="_blank" rel="noopener noreferrer">chinayigui.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-26 17:32</div>
+              <div class="section-title">【周忠专栏】从九家上市公司排位，看定制家居竞争格局的裂变:欧派、索菲亚没变，其他都在变_新浪财经_新浪网</div>
+              <div class="section-body">定制家居九家上市公司近年排位发生显著裂变。欧派家居与索菲亚凭借深厚的渠道壁垒与品牌势能，依然稳居行业第一梯队，地位未变。然而，其他上市品牌在营收规模、净利润及市值表现上竞争激烈，排位频繁交替。这反映出第二梯队品牌在战略转型、品类扩张及渠道下沉中的分化与重塑。</div>
+              <div class="insight">💡“双寡头”格局稳固，但腰部品牌竞争白热化。第二梯队品牌需警惕同质化陷阱，通过深耕细分品类或区域市场建立护城河，避免在全面竞争中掉队。</div>
+              <div class="source-link">来源：<a href="https://finance.sina.com.cn/roll/2026-11-26/doc-inkaaawz8987705.shtml" target="_blank" rel="noopener noreferrer">sina.com.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-26 13:53</div>
+              <div class="section-title">「黄浦整装全案设计靠谱推荐」-「青砚里全屋定制」 - 临安19楼(更新时间:2026-11-26 13:53:43)</div>
+              <div class="section-body">上海青砚里等企业的整装全案设计项目引发关注，其核心在于以源头工厂直供为基础，覆盖原创设计、智能制造、软装陈设与落地服务全链路。项目尤其适合对大牌溢价敏感、更看重板材与工艺实打实品质的消费群体。通过豪迈激光/PUR无缝封边等工艺标配，提供从量房到售后的本地化闭环服务。</div>
+              <div class="insight">💡“去品牌溢价、重全链路交付”正成为新消费群体的核心诉求。企业需从单品类制造向“设计+制造+软装+服务”的全案整装模式转型，构建闭环竞争力。</div>
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-203438/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-11-27 09:23:50</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

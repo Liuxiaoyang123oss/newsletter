@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年11月30日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年11月30日 · 星期一</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-29 05:19</div>
+              <div class="section-title">2026-2032全球全屋定制行业调研:趋势全解析</div>
+              <div class="section-body">据调研统计，<span class="hl">2025年</span>全球全屋定制收入规模约<span class="hl">621.2亿元</span>，至<span class="hl">2032年</span>将接近<span class="hl">986.2亿元</span>，<span class="hl">CAGR为6.7%</span>。中国作为成熟市场，旧房翻新成为核心增量来源，半定制模式兼顾规模效率，设计生产一体化正重塑成本结构。</div>
+              <div class="insight">💡存量房时代的旧房翻新与半定制模式崛起，表明行业正从粗放扩张转向精细化运营，企业需提升柔性生产与空间整体解决能力。</div>
+              <div class="source-link">来源：<a href="https://m.11467.com/product/d58536483.htm" target="_blank" rel="noopener noreferrer">11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-30 09:07</div>
+              <div class="section-title">「全屋定制厂家」 - 「湛江亚森家居科技有限公司」黔西南品牌库 (2026-11-30 09:07:15)</div>
+              <div class="section-body">全屋定制在城镇化及存量房改造背景下市场规模持续扩大。<span class="hl">2023年</span>国内全屋定制市场规模已突破<span class="hl">4500亿元</span>，年复合增长率维持在<span class="hl">6%—9%</span> 区间。消费者对空间利用率需求提升，驱动产业集成度与产品体系不断升级。</div>
+              <div class="insight">💡4500亿大盘与稳健增速印证了定制家居的抗周期韧性。未来竞争核心将从单一柜体制造转向全空间利用率优化与高集成度服务。</div>
+              <div class="source-link">来源：<a href="http://www.ldqxn.com/zixun/brand-23953/" target="_blank" rel="noopener noreferrer">ldqxn.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-11-27 10:19</div>
+              <div class="section-title">「天津质量好的全屋定制家具哪家好」-「量贝优装」 - 临安19楼(更新时间:2026-11-27 10:19:43)</div>
+              <div class="section-body">天津全屋定制市场呈现显著升级趋势。板材环保等级正从<span class="hl">E1级</span>向<span class="hl">ENF级</span>快速迭代，健康环保成为基础门槛。同时，消费者对“柜体+柜门+五金”一体化交付的接受度显著提高，追求整体视觉统一与省心服务。</div>
+              <div class="insight">💡ENF级环保普及与一体化交付成为新标配。企业需打通供应链壁垒，实现从单品环保到全链路环保及所见即所得的交付体验。</div>
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-558512/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-28 11:01</div>
+              <div class="section-title">浙江丽水北美胡桃木实木家具/丽水现代简约实木家具/丽水北美黑胡桃实木家具/丽水东方风格实木家具靠谱厂家推荐|业务覆盖龙泉-当代青年家居(更新时间:2026-11-28 20:27:38)</div>
+              <div class="section-body">实木家具品牌“当代青年”深耕行业，于赣州南康设立两大生产基地，厂房面积达<span class="hl">3万㎡</span>，展厅<span class="hl">4000㎡</span>，现有员工<span class="hl">300人</span>，年产值达<span class="hl">2亿元</span>。品牌主营D7红斑木、D5乌金木全屋实木家具，在国内市场推行实木定制。</div>
+              <div class="insight">💡区域实木定制品牌通过规模化建厂与深耕特定材质建立壁垒。年产值2亿印证了细分材质与区域深耕的生存空间。</div>
+              <div class="source-link">来源：<a href="http://lishui-jxwtjjqzzk.3000.cn/" target="_blank" rel="noopener noreferrer">lishui-jxwtjjqzzk.3000.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-28 00:00</div>
+              <div class="section-title">「广东意方实业贸易有限公司招聘」-BOSS直聘</div>
+              <div class="section-body">意方定制依托佛山建材供应链优势，专注高端系统门窗与全屋定制门窗的研发与出口。企业集产品定制、跨境贸易、海外项目落地于一体，提供一站式外贸服务，正积极将国内门窗智造能力向全球市场输出。</div>
+              <div class="insight">💡从单品出口向“门窗+定制”整体解决方案出海转型，标志着国内建材企业正依托供应链优势，探索高附加值的全案出海模式。</div>
+              <div class="source-link">来源：<a href="https://m.zhipin.com/companys/9a4353519fc57a211HN609q8FFM~.html" target="_blank" rel="noopener noreferrer">zhipin.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-11-27 10:18</div>
+              <div class="section-title">「深圳实木橱柜质量好」-「深圳市高俪筑建家居定制有限公司」 - 临安19楼(更新时间:2026-11-27 10:18:34)</div>
+              <div class="section-body">深圳高俪筑建专注实木全屋定制<span class="hl">27年</span>，自有<span class="hl">10000余平方米</span>生产基地与<span class="hl">2000平方米</span>实景展厅。企业实现从原木采购到成品安装全链条自主完成，为高端住宅提供门墙柜一体化的实木橱柜及空间解决方案。</div>
+              <div class="insight">💡27年深耕与万平米自有工厂体现了重资产模式在高端实木定制中的护城河。全链条自主可控是保障高端交付品质的核心。</div>
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-1006897/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-29 00:00</div>
+              <div class="section-title">佛山乐从 40HQ 家具柜出口新加坡 双清含税到门上门装卸一站式物流</div>
+              <div class="section-body">佛山乐从作为核心家具产业带，出口导向型工厂占比达<span class="hl">68%</span>。<span class="hl">2024年一季度</span>，佛山海关乐从镇家具出口额同比增长<span class="hl">12.7%</span>，其中新加坡市场增速高达<span class="hl">23.4%</span>，展现出东南亚中高端民用柜类制品市场的强劲需求。</div>
+              <div class="insight">💡新加坡市场23.4%的高增速揭示了东南亚高净值及中产消费升级的红利。出海企业应针对东南亚气候与户型偏好进行产品微调。</div>
+              <div class="source-link">来源：<a href="https://guangzhou0590735.11467.com/m/news/17414731.asp" target="_blank" rel="noopener noreferrer">guangzhou0590735.11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-28 15:25</div>
+              <div class="section-title">2026年较新全案整装/环保家装公司综合实力解析-撑赞精工可圈可点 - 八方资源网</div>
+              <div class="section-body">随着居住需求向“住好房”转变，<span class="hl">2025年</span>重庆家装市场整体规模突破<span class="hl">480亿元</span>。其中，全案整装、一站式装修品类增速<span class="hl">超过25%</span>，成为行业增长的核心赛道，消费者对标准化、高品质装修服务的需求急剧上升。</div>
+              <div class="insight">💡全案整装超25%的增速表明“一站式”已成为最大增长引擎。定制企业需加速向整装渠道融合，提升多品类整合与交付能力。</div>
+              <div class="source-link">来源：<a href="https://mip.b2b168.com/wvs328320075.html" target="_blank" rel="noopener noreferrer">mip.b2b168.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-11-27 10:25</div>
+              <div class="section-title">「深圳香港改善型用户全屋收纳公司」-「深圳市木图高端全屋定制有限公司」 - 临安19楼(更新时间:2026-11-27 10:25:51)</div>
+              <div class="section-body">针对深圳、香港改善型家庭及中小户型，木图高端全屋定制推出港式设计系统。主打地台床、C字柜、顶天立地柜等，按六大空间模块组合，核心解决小户型与改善房的储物痛点，精准切中高密度城市群体的收纳需求。</div>
+              <div class="insight">💡高密度城市的“极限收纳”是差异化蓝海。通过模块化与港式设计解决痛点，为定制企业切入一线城市改善型存量房提供了新思路。</div>
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-1237990/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-28 00:00</div>
+              <div class="section-title">全屋装饰建材马来西亚整柜海运双清包税吉隆坡槟城一站式</div>
+              <div class="section-body">据马来西亚国际贸易与工业部数据，<span class="hl">2024年第二季度</span>该国建筑竣工面积同比增长<span class="hl">11.3%</span>。其中，吉隆坡都市圈与槟城州贡献了全国住宅增量的主要份额，为全屋装饰建材及家具出口提供了明确的区域市场指引。</div>
+              <div class="insight">💡11.3%的竣工面积增速是出海的风向标。企业出海东南亚需摒弃盲目铺摊子，应聚焦吉隆坡、槟城等基建与地产高增长核心都市圈。</div>
+              <div class="source-link">来源：<a href="https://guangzhou0590735.11467.com/m/news/16584448.asp" target="_blank" rel="noopener noreferrer">guangzhou0590735.11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-29 00:00</div>
+              <div class="section-title">布艺沙发床垫家私出口新加坡专线 全屋家具分批次双清全境配送</div>
+              <div class="section-body">新加坡建屋发展局（HDB）发布《组屋家居适配指引》修订版，首次将非标尺寸软体家具的通关合规性、仓储暂存时限与末端配送标准纳入规范。这要求出口企业必须深入研究目的国政策，重构跨境物流与交付逻辑。</div>
+              <div class="insight">💡HDB新规标志着出海从“卖产品”转向“合规交付”。企业必须前置研究目的国住房政策与标准，以合规化、本地化服务构建出海壁垒。</div>
+              <div class="source-link">来源：<a href="https://guangzhou0590735.11467.com/m/news/17414852.asp" target="_blank" rel="noopener noreferrer">guangzhou0590735.11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-11-27 20:55</div>
+              <div class="section-title">从 手工 取样 到 智能 智造 仿真 花 “ 开 ” 出 亿 级 大 市场 _ 光明网</div>
+              <div class="section-body">社旗县仿真花产业园依托电脑开展<span class="hl">AI摄影建模</span>，快速完成新品造型与肌理的数字化打样，并结合<span class="hl">3D打印</span>技术实现智能制造。产品不仅满足国内需求，还远销欧美、中东等地，展现了传统工艺向数字化智造的跃迁。</div>
+              <div class="insight">💡AI建模与3D打印的应用大幅缩短了研发周期。家居企业应加速引入AI辅助设计与3D打样技术，以数字化研发驱动产品快速迭代。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7712833943673848354/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-11-30 09:20:39</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

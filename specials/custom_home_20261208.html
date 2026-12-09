@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月08日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月08日 · 星期二</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-08 00:00</div>
+              <div class="section-title">定制家居柔性生产如何破解效率难题?_国家林业和草原局政府网</div>
+              <div class="section-body">索菲亚聚焦大规模定制家居数字化服务与制造，打造全流程柔性生产模式，破解多品种、小批量、个性化定制与生产效率之间的矛盾，推动行业智能制造升级。</div>
+              <div class="insight">💡柔性生产是定制家居跨越规模与个性化鸿沟的核心，头部企业正通过数字化打通前后端，构筑制造壁垒。</div>
+              <div class="source-link">来源：<a href="https://www.forestry.gov.cn/lyj/1/dfdt/20261208/699932.html" target="_blank" rel="noopener noreferrer">forestry.gov.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-08 08:21</div>
+              <div class="section-title">南方财经网 - 南方财经全媒体集团</div>
+              <div class="section-body">传统陶瓷等建材生产质检高度依赖人工，存在眼睛疲劳、标准漂移等痛点。引入AI质检系统替代“人眼”，能精准识别裂纹、缺角、色差等瑕疵，大幅提升良品率与生产标准化水平。</div>
+              <div class="insight">💡AI视觉技术正从概念走向建材制造产线，解决传统劳动力密集型产业的品控痛点，是智造升级的必经之路。</div>
+              <div class="source-link">来源：<a href="https://m.sfccn.com/2026/12-8/xNMDE0NzNfMjMzMDYxNA.html" target="_blank" rel="noopener noreferrer">sfccn.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-08 08:16</div>
+              <div class="section-title">设计赋能人居美 产销对接广货通_南方日报</div>
+              <div class="section-body">广州设计周举办设计赋能泛家居产业供需对接专场，广东省工信厅指导，佛山米杜、广州诗尼曼等知名家居企业亮相，在板材、岩板、门窗等细分赛道推动工业设计与制造深度融合。</div>
+              <div class="insight">💡工业设计正成为泛家居产业价值链攀升的引擎，“设计+制造”的产销对接模式将加速产品创新与供应链协同。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7716720319213453858/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-08 05:01</div>
+              <div class="section-title">好莱客整体衣柜是一线品牌吗?-全屋定制衣柜网</div>
+              <div class="section-body">好莱客预计2022年净利润<span class="hl">4.05亿元~4.7亿元</span>，同比增加<span class="hl">520%~620%</span>。在全行业整体业绩下滑的艰难处境中，好莱客成功脱困并实现净利润大幅增长，跻身行业第三。</div>
+              <div class="insight">💡头部品牌在行业低谷期展现出强大的经营韧性，利润的爆发式增长印证了其降本增效与战略调整的有效性。</div>
+              <div class="source-link">来源：<a href="https://m.chinayigui.com/baike/195.html" target="_blank" rel="noopener noreferrer">chinayigui.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-07 00:00</div>
+              <div class="section-title">家居 搜索结果-新浪地产网</div>
+              <div class="section-body">我乐家居发布诉讼结果公告，其终审胜诉，恒大材料需向其返还保证金<span class="hl">6500万元</span>。此举有效化解了此前因地产客户暴雷带来的坏账风险，改善了公司的现金流与资产质量。</div>
+              <div class="insight">💡头部定制企业积极通过法律手段追讨地产欠款，标志着行业正加速出清历史包袱，经营重心全面回归零售与良性渠道。</div>
+              <div class="source-link">来源：<a href="http://news.dichan.sina.com.cn/search?keyword=%E5%AE%B6%E5%B1%85" target="_blank" rel="noopener noreferrer">dichan.sina.com.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-07 00:00</div>
+              <div class="section-title">广州好莱客创意家居股份有限公司企业发展 - 企查查</div>
+              <div class="section-body">广州好莱客创意家居股份有限公司最新企业发展数据显示，其2025年营业收入达到<span class="hl">16.65亿元</span>，注册资本超<span class="hl">3亿元</span>，持续保持“定制家居大师”的品牌定位与市场活跃度。</div>
+              <div class="insight">💡在存量博弈时代，好莱客维持十亿级营收规模，反映出其通过全屋定制及多品类拓展，稳固了基本盘与市场份额。</div>
+              <div class="source-link">来源：<a href="https://www.qcc.com/creport/6d383bf4f1b8053fd980e0f783c2819a.html" target="_blank" rel="noopener noreferrer">qcc.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-07 09:28</div>
+              <div class="section-title">老房焕新一步到位-淘宝逛一逛</div>
+              <div class="section-body">存量房老房焕新需求爆发，多地推出政府补贴。索菲亚、欧派等头部品牌提供带补贴的本地上门量尺全屋定制服务，实现<span class="hl">7天出图、25天装完</span>，精准切入厨房、卧室等局部改造赛道。</div>
+              <div class="insight">💡政策补贴叠加“短平快”的交付能力，正引爆老房局改市场，适老化与厨卫焕新成为定制家居新的增长引擎。</div>
+              <div class="source-link">来源：<a href="https://guangtao.taobao.com/topic-193522486.html" target="_blank" rel="noopener noreferrer">guangtao.taobao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-07 00:00</div>
+              <div class="section-title">市场部 « 米奥兰特国际会展_米奥兰特数字展会_线上展会_一带一路展会_境外买家_让天下没有难做的外贸_米奥兰特OA系统</div>
+              <div class="section-body">东南亚成为家居出海核心阵地，<span class="hl">2027年</span>越南、印尼国家级住房与基建计划将集中落地，精装交付与工程项目部品部件大量依赖进口。印尼作为东盟唯一<span class="hl">万亿美元级</span>市场，采购需求将持续释放。</div>
+              <div class="insight">💡国内产能出海正当时，东南亚的基建红利与精装房普及，为国内家居建材企业提供了广阔的B端工程与C端零售增量空间。</div>
+              <div class="source-link">来源：<a href="https://www.meorient.com/author/market/" target="_blank" rel="noopener noreferrer">meorient.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-07 08:00</div>
+              <div class="section-title">家居品牌开拓东南亚市场马来西亚公司注册</div>
+              <div class="section-body">马来西亚成家居品牌出海东南亚第一站，当地消费人群年轻化程度高，电商渗透率超<span class="hl">85%</span>，物流基建覆盖吉隆坡等三大核心仓配节点，且公司注册流程透明、外资持股无限制。</div>
+              <div class="insight">💡高电商渗透率与年轻化人口红利，使马来西亚成为家居品牌DTC出海与跨境电商布局的最佳试验田与桥头堡。</div>
+              <div class="source-link">来源：<a href="https://fuwu.11467.com/info/59564469.htm" target="_blank" rel="noopener noreferrer">fuwu.11467.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-07 02:27</div>
+              <div class="section-title">家私家具产业ai智能体系统</div>
+              <div class="section-body">家私家具产业引入AI智能体系统，金牌厨柜依托三维家5.0系统实现全屋AI智能设计，仅需<span class="hl">4步</span>即可大幅提升整案设计效率；导购可通过指令快速生成效果图并一键替换材质，赋能终端营销。</div>
+              <div class="insight">💡AI大模型正重塑家居终端设计与营销链路，降低设计师门槛、提升转化率，将成为企业降本增效的标配工具。</div>
+              <div class="source-link">来源：<a href="https://m.11467.com/product/d39196828.htm" target="_blank" rel="noopener noreferrer">11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-07 11:19</div>
+              <div class="section-title">山东法制报的微博</div>
+              <div class="section-body">针对制造企业“不想转、不敢转、不会转”的痛点，安丘市探索“整县制”统筹推进数智化转型，为中小企业提供共享的“工业大脑”。华涛食品通过系统精准控温，产品一次性合格率从<span class="hl">88%</span> 提升至<span class="hl">96%</span>。</div>
+              <div class="insight">💡产业集群的“共享智造”模式为中小家居制造企业提供了低成本转型样本，借力区域“工业大脑”可快速补齐数字化短板。</div>
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5373449149350157" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-07 20:14</div>
+              <div class="section-title">宁波日报的微博</div>
+              <div class="section-body">在马来西亚现代家居展上，方太等宁波造家电家居品牌集中亮相，凭借高性价比与好品质圈粉当地华裔及各族群采购商。马来西亚消费者对中国品牌的认可度不断提升，展现出强大的品牌出海潜力。</div>
+              <div class="insight">💡从“产品出海”向“品牌出海”跃升，中国家居家电企业正凭借供应链优势与品质升级，在东南亚市场建立品牌心智。</div>
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5373583775499782" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-08 09:22:19</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

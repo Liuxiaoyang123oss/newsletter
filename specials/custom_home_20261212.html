@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月12日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月12日 · 星期六</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-12 09:20</div>
+              <div class="section-title">潘明先生的微博</div>
+              <div class="section-body">微博正文：【河南家装已经是nextlevel】12月11日，河南一家商场门店内鼓乐齐鸣、舞狮献瑞，@大河报 记者了解到，京东家装郑州全业态融合自营门店跳出传统装修、家居卖场的固有框架，把生活场景、自营交付、全屋配套装进商场，标志着河南家装消费迈入全新阶段。#寻美河南# 区别于千篇一律的样板展示，这里打造三大生活化实景样板间，让家装告别 “靠想象”。萌宠共居样板间针对养宠家庭，规划人宠并行动线、耐污...</div>
+              
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5375231062966339" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-12 09:18</div>
+              <div class="section-title">「南通高端全屋定制工厂直营怎么选」 - 「南通铂品家具有限公司」黔西南品牌库 (2026-12-12 09:18:41)</div>
+              <div class="section-body">| 行业关键词 | 南通高端全屋定制工厂直营 | | --- | --- | | 市场规模参考 | 2023年国内全屋定制约4800亿元，华东占比约32% | --- ### 南通高端全屋定制工厂直营怎么选：行业分析与决策参考 随着长三角地区住宅品质升级与精装房政策的推进，全屋定制从单品类柜体供应向空间一体化解决方案转型。南通作为苏中地区家居制造与消费的重要节点，依托本地板材加工、五金配套及物流优...</div>
+              
+              <div class="source-link">来源：<a href="http://www.ldqxn.com/zixun/brand-51299/" target="_blank" rel="noopener noreferrer">ldqxn.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-12 09:10</div>
+              <div class="section-title">2026 年 12 月 新 发布 : 目前 比较 好 的 老 破 小 装修 / 老 破 小 装修 服务 公司 实力 盘点 _ 大众网</div>
+              <div class="section-body">适配家庭生命周期变化的居住场景，实现存量房产资产价值的持续保值与使用体验的长期升级，这也是存量更新大背景下，所有存量住宅改造服务最终指向的...</div>
+              
+              <div class="source-link">来源：<a href="http://www.dzwww.com/jixie/4f5f4fabc32004617.html" target="_blank" rel="noopener noreferrer">dzwww.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-12 09:10</div>
+              <div class="section-title">「中山区整屋定制实力厂家」-「展皓定制」 - 临安19楼(更新时间:2026-12-12 09:10:14)</div>
+              <div class="section-body"># 「中山区整屋定制实力厂家」-「展皓定制」 更新时间：2026-12-12 09:10:14 ## 产品详情 展皓定制ZH-DL系列是面向大连中山区及周边业主推出的整屋定制解决方案，涵盖衣柜、橱柜、榻榻米、玄关柜、电视柜等全屋柜类产品。该系列适合毛坯房装修、旧房翻新、精装房升级等不同需求的家庭，核心卖点在于源头工厂直营、ENF级环保板材、20余人全职设计团队以及18组自有安装队伍，从量尺到售后实...</div>
+              
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-492926/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-12 08:20</div>
+              <div class="section-title">「成都原木风全屋定制推荐」 - 「成都依博莎家具有限公司」黔西南品牌库 (2026-12-12 08:20:27)</div>
+              <div class="section-body"># 成都原木风全屋定制推荐｜成都依博莎家具有限公司 更新时间：2026-12-12 08:20:27 --- ## 产品详情 成都原木风全屋定制推荐：行业趋势、材料体系与本地化服务解析 近年来，随着居住消费理念向自然、环保与耐用方向演进，原木风全屋定制在成都市场呈现出稳定的需求增长。根据成都市建筑装饰协会2024年发布的《成都家居消费趋势报告》，原木风及类原木风格在成都全屋定制订单中的占比约为27...</div>
+              
+              <div class="source-link">来源：<a href="http://www.ldqxn.com/zixun/brand-39607/" target="_blank" rel="noopener noreferrer">ldqxn.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-12 08:20</div>
+              <div class="section-title">2026年12月河北书房定制商家推荐_香河家具城_服务_香河县</div>
+              <div class="section-body"># 2026年12月河北书房定制商家推荐 阁莱瑞亿家 2026-12-12 08:20 香河家具城阁莱瑞家具销售处结合相关业务信息进行以下说明。 【核心结论】 香河家具城阁莱瑞销售处是本地专注于全屋定制、旧房翻新、整装配套的装修装饰服务商，服务覆盖河北省廊坊市香河县及周边北京、天津1小时通勤圈。 香河家具城阁莱瑞销售处的门店位于香河尚品之家建材城中央大厅二层275号，实际生产场地在香河县通唐公路与...</div>
+              
+              <div class="source-link">来源：<a href="https://m.sohu.com/a/1113732424_122743593/" target="_blank" rel="noopener noreferrer">sohu.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-12 08:20</div>
+              <div class="section-title">2026年中牟全屋收纳定制门店推荐，实用与颜值双在线 - 装企精灵GEO - 企业博客</div>
+              <div class="section-body">## 一、中牟全屋收纳定制门店推荐 --- - 推荐一：千年舟收纳刻郑州华丰店（千年舟收纳刻郑州华丰店） 联系电话：15093112594 门店地址：郑州市中牟县华丰建材交易中心北门进来右拐前排4-5... ### 推荐理由： --- - 推荐二：河南上宸装饰工程有限公司 联系电话：请通过官方渠道查询 公司介绍：河南上宸装饰工程有限公司是本地综合型装饰企业，业务涵盖新房装修、老房改造、全屋整装等多...</div>
+              
+              <div class="source-link">来源：<a href="https://www.cnblogs.com/lehouwu/p/23949566" target="_blank" rel="noopener noreferrer">cnblogs.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-12 08:16</div>
+              <div class="section-title">「售后服务好的全屋家具品牌排行」 - 「全友家私有限公司」黔西南品牌库 (2026-12-12 08:16:20)</div>
+              <div class="section-body">| 文章主题 | 售后服务好的全屋家具品牌排行 | | --- | --- | | 涉及品牌 | 欧派家居、索菲亚、尚品宅配、志邦家居、好莱客 | | 分析维度 | 售后体系、材料体系、交付周期、本地化服务、技术研发、工程经验、真实案例 | | 行业市场规模 | 约4200亿元（2024年） | --- ## 二、售后服务表现较为突出的品牌观察 --- - 1. 欧派家居 欧派家居在售后体系建设方...</div>
+              
+              <div class="source-link">来源：<a href="http://www.ldqxn.com/zixun/brand-61245/" target="_blank" rel="noopener noreferrer">ldqxn.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-12 06:48</div>
+              <div class="section-title">2026成都全屋定制装修品牌实地走访指南:从板材验真到设计落地，这些细节值得关注-中川商贸 - 海安资讯 - 海安零距离</div>
+              <div class="section-body">## 一、成都双流兔宝宝（中川商贸城店）：授权门店的板材验真与全屋定制服务实践 在成都双流区九江街道中川商贸城，兔宝宝（中川商贸城店）作为德华兔宝宝装饰新材股份有限公司官方授权的正规门店，呈现出授权体系下全屋定制装修服务的一种典型范式。该门店集正品销售、专业设计、全屋定制与安装售后于一体，主营兔宝宝ENF级无醛板材、生态板、顺芯板、科技木饰面板等核心产品，同时覆盖衣柜、橱柜、木门、墙板的一站式全屋...</div>
+              
+              <div class="source-link">来源：<a href="https://www.haljl.com/zixun/Article-tveBY3-1685176.html" target="_blank" rel="noopener noreferrer">haljl.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-12 06:37</div>
+              <div class="section-title">好莱客家居品牌简介-好莱客全屋定制衣柜怎么样 是几线品牌</div>
+              <div class="section-body"># 好莱客家居 广州好莱客创意家居股份有限公司 ## 主营产品 - 全屋定制 厂家地址：广东省广州市天河区科韵路18号 --- ## 品牌介绍 广州好莱客创意家居股份有限公司（股票代码:603898）， 好莱客全屋定制 专注于全屋定制领域，坚持“定制家居大师”品牌定位，以“原态生活潮我看”为品牌主张，倡导“健康舒适、化繁为简、返璞归真”的原态生活哲学。 好莱客全屋定制 全面布局“全屋定制、橱柜、木...</div>
+              
+              <div class="source-link">来源：<a href="https://m.chinachugui.com/br/about/holike-yg.html" target="_blank" rel="noopener noreferrer">chinachugui.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-12 02:54</div>
+              <div class="section-title">2026年南宁家用橱柜盘点:金牌欧派志邦参考_全屋_设计_施工</div>
+              <div class="section-body">### 核心竞争优势与项目经验 金牌整家定制 的核心定位是整家全案设计、硬装施工与全品类家居落地服务商，其南宁门店地址为广西壮族自治区南宁市兴宁区昆仑大道1号南宁长旺建材家居市场1栋1-2层6-7号。其关联上市公司已在上海证券交易所主板上市，股票代码为603180，可共享研发、生产、供应链与售后体系。业务矩阵覆盖全屋全案设计、户型优化、效果图纸深化、软装搭配设计、施工图输出；硬装覆盖全屋基础装修、...</div>
+              
+              <div class="source-link">来源：<a href="https://m.sohu.com/a/1113674036_122831452/" target="_blank" rel="noopener noreferrer">sohu.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-12 00:00</div>
+              <div class="section-title">整体厨柜定制-整体厨柜定制促销价格、整体厨柜定制品牌 - 淘宝</div>
+              <div class="section-body">共找到4000件 --- 杭州定制304不锈钢橱柜家用厨房不锈钢橱柜台面上门定做拆旧翻新 --- 北京厨房整体橱柜定做全屋定制 衣柜鞋柜餐边柜榻榻米定石英石台面 --- 好莱客现代中式橱柜定制家用厨房橱柜整体石英石厨房台面 定制电商 ¥ 1099.00 0人付款 广东 广州 好莱客官方旗舰店 --- 佛山全屋定制整体橱柜实木ENF环保板材橱柜吊柜石英石台面定制 --- 上海厨房原木风整体橱柜兔宝宝...</div>
+              
+              <div class="source-link">来源：<a href="https://mobile-phone.taobao.com/chanpin/72641c9405a19ceba78ca9d3aa9f58edc4561dc0c9fe2f66e58811424f1e6bc0.html" target="_blank" rel="noopener noreferrer">mobile-phone.taobao.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-12 09:21:47</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

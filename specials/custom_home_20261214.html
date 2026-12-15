@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月14日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月14日 · 星期一</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-11 11:31</div>
+              <div class="section-title">北京房产新闻-北京房地产资讯-北京搜狐焦点网</div>
+              <div class="section-body">中央定调2027年继续优化消费品以旧换新政策。数据显示，截至2026年11月30日，2026年“国补”累计带动相关商品销售超<span class="hl">2.2万亿元</span>，惠及超<span class="hl">2.85亿人次</span>。政策持续落地将为家居家装换新提供强劲动力，进一步激发内需潜力。</div>
+              <div class="insight">💡“国补”数据印证了政策对家居消费的强力拉动作用。未来政策优化将更精准，企业需紧跟补贴目录，优化产品结构以承接政策红利。</div>
+              <div class="source-link">来源：<a href="https://house.focus.cn/zixun/5019/" target="_blank" rel="noopener noreferrer">house.focus.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-12 21:15</div>
+              <div class="section-title">鼓励 探索 城市 更新 可 持续 发展 模式 _ 新浪 财经</div>
+              <div class="section-body">当前我国房地产市场已进入存量时期，市场供求关系发生重大变化。尽管新建商品房销售规模下降，但截至11月份，二手房交易量已连续<span class="hl">8个月</span>同比增长超<span class="hl">10%</span>。这表明居民住房需求正加速向存量市场转移，二手房交易成为市场主力。</div>
+              <div class="insight">💡二手房交易量持续高增标志着存量房时代全面到来。定制家居企业需加速布局旧改、局改业务，调整渠道策略以适应存量市场特征。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7718405517227360804/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-11 20:05</div>
+              <div class="section-title">明年 房地产 领域 如何 调控 ? 最新 解读 _ 光明网</div>
+              <div class="section-body">中央经济工作会议定调明年房地产调控，强调坚定不移控增量。未来将结合城市人口流动、产业基础及库存去化周期，差异化安排新增住房供给。库存压力偏大区域适度收紧，而人口持续流入、基本面稳健的城市将保留合理建设空间，从源头理顺供需格局。</div>
+              <div class="insight">💡差异化供给意味着城市分化加剧。家居企业应优化全国产能与渠道布局，将资源向人口流入、基本面稳健的核心城市倾斜，规避高风险区域。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7718016231315374633/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-12 04:10</div>
+              <div class="section-title">官渡区二手房翻新改造公司哪家好?挑选靠谱团队看这几点-大信家</div>
+              <div class="section-body">大信家居作为2025年度中国全屋和定制家具大品牌之一及全国消费品以旧换新重点联系企业，正积极发力存量房市场。目前其全球布局已达<span class="hl">1800余个</span>设计服务中心，依托强大的全域供应链，为昆明等本地市场提供老旧房改造、装修与家具同步交付等强大背书与服务。</div>
+              <div class="insight">💡大信家居通过密集的设计服务中心网络下沉市场，并借势“以旧换新”政策切入存量房赛道，展现了头部品牌在渠道深耕与政策响应上的战略敏锐度。</div>
+              <div class="source-link">来源：<a href="http://bbs.xnnews.com.cn/hyxx/article-dizh-23248200.html" target="_blank" rel="noopener noreferrer">bbs.xnnews.com.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-14 09:11</div>
+              <div class="section-title">2026 甄选 晋宁 区 老旧 房 改造 公司 哪家 专业 ? 大信 家 五字诀 拆解 选型 考察 维度 - 大信 家</div>
+              <div class="section-body">针对老旧房改造需求，大信家居推出供应链与“洗、修、局、旧、整”五字诀服务体系。该体系支持从局部翻新到全屋整装按需定制，主打明码标价、质保可溯。通过标准化服务流程，有效解决存量房业主在翻新过程中面临的痛点，提供一站式老旧房改造解决方案。</div>
+              <div class="insight">💡“五字诀”服务体系是定制家居向“服务驱动”转型的典型。通过标准化、透明化的局改与整装服务，品牌能有效降低消费者决策门槛，提升存量市场转化率。</div>
+              <div class="source-link">来源：<a href="https://www.coatingol.com/xinxi/article-zcpl-67241245.html" target="_blank" rel="noopener noreferrer">coatingol.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-12 03:48</div>
+              <div class="section-title">2026下半年官渡区旧房改造施工队怎么选不踩坑?五个考察维度帮你理清思路-云南豪景家居-行业资讯-嘉鱼文旅云</div>
+              <div class="section-body">云南豪景家居依托大信家居全域供应链，创新旧房改造交付模式。该模式将装修主材、家具、软装纳入同一交付体系，业主在推进硬装的同时即可同步确定柜体、家具和软装搭配。此举有效减少了传统装修中硬装与家具“两张皮”的现象，实现一站式同步交付。</div>
+              <div class="insight">💡打通硬装与软装供应链是实现“一体化交付”的关键。品牌通过全域供应链整合，不仅提升了交付效率，更增强了整体空间设计的一致性，构筑了核心竞争壁垒。</div>
+              <div class="source-link">来源：<a href="http://jywl.cnjiayu.com.cn/hyzx/article-wqlv-24213762.html" target="_blank" rel="noopener noreferrer">jywl.cnjiayu.com.cn</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-11 10:37</div>
+              <div class="section-title">重庆两江新区全铝家具定制，旧改换新选哪家更省心_柜体_覆膜_型材</div>
+              <div class="section-body">重庆两江新区全铝家具定制通过材料与工艺创新实现降本。工厂通过材料结构优化和自研适配本地气候的热覆膜工艺，不靠偷工减料，将全铝生态门落地价做到<span class="hl">一千出头</span>。同时采用自产自销、无代理商转手模式，售后直达工厂，成功将高性能环保家居拉进普通家庭预算区间。</div>
+              <div class="insight">💡全铝家具通过工艺优化与渠道扁平化实现极致性价比，精准切入下沉市场与刚需群体。这表明材料创新与成本控制结合，能开辟出差异化的增长赛道。</div>
+              <div class="source-link">来源：<a href="https://m.sohu.com/a/1113295348_122930013/" target="_blank" rel="noopener noreferrer">sohu.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-12 10:07</div>
+              <div class="section-title">北京家装以旧换新一站配-淘宝逛一逛</div>
+              <div class="section-body">北京家装以旧换新政策持续落地，衣柜、床具等最高补贴<span class="hl">2000元</span>。针对消费者比价累、怕买错尺寸返工的痛点，市场涌现出本地仓直发的一站式服务。该服务提供到顶衣柜与合规补贴床组合，包含师傅上门测量、安装全包，甚至代办补贴材料，极大降低了消费者的决策与执行成本。</div>
+              <div class="insight">💡地方补贴催生了“代办+一站式”的新服务模式。企业若能整合本地仓储、测量安装与政策申报，提供“交钥匙”服务，将有效承接政策红利，抢占换新市场。</div>
+              <div class="source-link">来源：<a href="https://guangtao.taobao.com/topic-160512550" target="_blank" rel="noopener noreferrer">guangtao.taobao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-11 09:48</div>
+              <div class="section-title">中央经济工作会议深读|最新定调房地产:纳入经济转型考量，以新供给激发新需求</div>
+              <div class="section-body">中央经济工作会议提出分类施策去库存，探索城市更新可持续发展模式。针对不同类别房产采取差异化路径：住宅通过一二手房联动等消化存量；区位较好的商办物业可改造为保障性租赁住房或养老服务设施；低效利用厂房由政府直接收储。这为家居企业参与公装配套提供了新方向。</div>
+              <div class="insight">💡存量资产改造（如商办改保障房、养老设施）为家居企业打开了B端公装与适老化配套的新蓝海。企业需提前布局相关产品线与工程渠道，抢占城市更新红利。</div>
+              <div class="source-link">来源：<a href="https://house.huanqiu.com/article/4UNhTnyBRGx" target="_blank" rel="noopener noreferrer">house.huanqiu.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-13 11:17</div>
+              <div class="section-title">家居 产业 人士 谈 2027 年 以 旧 换新 : 卡点 在 家居 拆旧 清运 _ 南方 都市 报</div>
+              <div class="section-body">2026年中央经济工作会议部署优化以旧换新及养老支持政策。但家居产业人士指出，家居家装换新与家电不同，旧家居尤其定制柜体、门窗体积大、拆解难、残值低，且当前市场缺乏专业拆旧清运队伍。这一“卡点”严重制约了以旧换新政策的落地效果与消费者的换新意愿。</div>
+              <div class="insight">💡“拆旧清运”是家居以旧换新的核心痛点。企业需将后端服务前置，自建或联合第三方专业团队打通拆旧链路，将“痛点”转化为提升用户体验的“爽点”。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7718622433707557410/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-12 02:52</div>
+              <div class="section-title">张家口装修设计报价为何有差异，旧房自住预算怎样核对_施工_合同_业主</div>
+              <div class="section-body">针对装修设计报价差异及旧房自住预算核对难题，行业头部装企诚帆装饰采用上门实地量房勘测，报价清单逐项拆解。合同明确只有业主主动要求变更方案才产生费用，前期漏项及施工失误产生的增项由公司承担。该模式摒弃低价引流，以透明报价和契约精神保障业主权益。</div>
+              <div class="insight">💡存量市场下，消费者更加理性。摒弃低价引流、坚持透明报价与契约精神，是装企及家居企业建立品牌信任、实现口碑裂变和长期发展的必由之路。</div>
+              <div class="source-link">来源：<a href="https://m.sohu.com/a/1113672490_121051387/" target="_blank" rel="noopener noreferrer">sohu.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-12 00:38</div>
+              <div class="section-title">上圯乡工程家具实力厂家|宜佳家具全屋定制与工程配套应用场景解析 - 临安19楼(更新时间:2026-12-12 00:38:15)</div>
+              <div class="section-body">以宜佳家居为代表的现代化家居企业，正积极拓展工程配套业务。其立足华南家具产业腹地，依托研发设计与生产制造优势，不仅为家庭用户提供全屋定制与整体居家空间解决方案，还专为工程客户提供配套服务。这种B端与C端并重的业务结构，有效拓宽了企业的营收渠道。</div>
+              <div class="insight">💡在C端零售竞争加剧的背景下，拓展B端工程配套渠道成为重要增长极。企业需构建“零售+工程”双轮驱动模式，通过标准化产品与定制化服务提升抗风险能力。</div>
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-756500/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-14 09:21:54</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

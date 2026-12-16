@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月15日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月15日 · 星期二</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-15 09:19</div>
+              <div class="section-title">赞皇新中式全屋定制门店-【石家庄西姆全屋定制】常见问题答疑 - 临安19楼(更新时间:2026-12-15 09:19:30)</div>
+              <div class="section-body">## 产品详情 赞皇新中式全屋定制门店是石家庄西姆全屋定制面向赞皇及周边区域业主提供的整家定制服务窗口，主打新中式（含宋式极简东方风）柜体、门墙一体化与软装配套的一站式落地。适合喜欢东方美学、又希望兼顾环保与实用收纳的改善型家庭... 核心卖点是工厂直营、ENF级环保基材、门墙柜同色同材质整装，以及投影面积透明计价。 --- ## 关于新中式全屋定制，业主最常问的几个问题 --- - 问一：现在做...</div>
+              
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-1132704/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-15 09:06</div>
+              <div class="section-title">法迪奥不锈钢艺术厨柜的微博</div>
+              <div class="section-body">微博正文：由法迪奥莆田旗舰店、莆田红星美凯龙共同冠名的“齐心设·齐心游”设计师洛阳古城游学活动圆满落下帷幕。 #法迪奥不锈钢全屋定制# ​​</div>
+              
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5376314804799104" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-15 08:50</div>
+              <div class="section-title">人工智能赋能制造业发展变革的机遇和挑战_先进制造产业联盟</div>
+              <div class="section-body">## 新一代智能制造的内涵与意义。新一代智能制造是人工智能与制造业深度融合形成的先进生产方式。 新一代智能制造，以工业数据和知识为基础、工业智能模型为决策载体、工业智能体为执行单元，赋予制造系统自感知、自决策、自执行和自学习能力。其本质不是在既有流程中简单叠加智能功能，而是推动人工智能与工业数据、知识、装备和软件深度融合，重构制造系统架构、制造模式和生产组织方式，形成面向制造任务的自主认知、决策和...</div>
+              
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7719326691742712354/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-15 08:20</div>
+              <div class="section-title">郑州二手房全屋定制哪家好-【盛淇华商贸】 - 台州19楼(更新时间:2026-12-15 08:20:55)</div>
+              <div class="section-body"></div>
+              
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-1875652/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-14 21:16</div>
+              <div class="section-title">诺维亚F2C精工全案定制斩获三项行业大奖，全案转型成果获权威认可_长沙晚报掌上长沙</div>
+              <div class="section-body">## 三项荣誉加冕，彰显全案定制转型成效 由广州设计周官方背书、官方评优体系收录，并依托设计周智库资源，特邀全屋定制、高定收纳、空间全案领域专业评委团，从专业、落地、实战、转型四个维度重新定义定制门店的专业高度。 --- ## F2C模式革新，从全屋定制迈向精工全案定制 随着家居消费需求向个性化、品质化、整体化升级，传统定制行业面临产品同质化、价格竞争加剧、设计施工脱节等发展瓶颈。 作为深耕定制家...</div>
+              
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7719148047791292928/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-14 20:02</div>
+              <div class="section-title">AI进入企业的难题，酷特智能解决了</div>
+              <div class="section-body">## <span class="hl">当AI赋能“县域经济”制造业</span> 麦肯锡2026年的调查给出了一组现实对照：在至少一个业务职能中规模化应用AI智能体的企业里，年营收超10亿美元的大型企业占比达40%，而中小企业只有22%。 将视角拉向全国2800多个县级行政区，如何让分散在产业集群里的中小制造企业跨过普及门槛，正是酷特智能县域数智经济计划瞄准的主战场。 制造企业产品虽千差万别，经营底层却有着共性的结构特征，本质上均可抽...</div>
+              
+              <div class="source-link">来源：<a href="https://36kr.com/p/4111800356472325" target="_blank" rel="noopener noreferrer">36kr.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-14 19:29</div>
+              <div class="section-title">全屋定制资讯_全屋定制动态-全屋定制市场行情-全屋定制网</div>
+              <div class="section-body"># 欧派、顾家、源氏木语三个“两百亿”，谁配当老大：口径不一样，代价也不一样 2小时前 华耐家居集团董事长贾锋：以数字化承载AI能力，守稳安全底线 7小时前 --- 直面当下·寻找答案”2026全铝家居整装行业年终大会圆满结束 12月09日 --- 亏损之外，志邦在换底牌...... 12月02日 ## 九大定制家居一年利润蒸发超26亿！ 其中欧派12.29亿，索菲亚5.12亿、志邦3.67亿、金...</div>
+              
+              <div class="source-link">来源：<a href="https://m.chinachugui.com/a/dz/news/" target="_blank" rel="noopener noreferrer">chinachugui.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-14 18:54</div>
+              <div class="section-title">全屋定制资讯_定制家居 整体衣柜行业动态-全屋定制网</div>
+              <div class="section-body"></div>
+              
+              <div class="source-link">来源：<a href="https://m.chinayigui.com/news/" target="_blank" rel="noopener noreferrer">chinayigui.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-14 18:45</div>
+              <div class="section-title">驾驶室空无一人，金隅生产线上的AI重构了什么?_首都建设报</div>
+              <div class="section-body">从生产车间到物流链路，再到消费端... --- ## 家居场景算法激活消费体验 数智化成果不止停留在工厂和道路上，也走进了百姓身边的家居消费场景。在天津环渤海国际家居卖场，“环渤海AI+智慧家居生活平台”大幅缩短了设计周期。消费者报出户型和偏好，AI一键生成设计方案，整个过程压缩至10分钟以内。卖场内200多款在售商品完成三维建模，消费者所见即所得。设计师从重复的画图劳动中解放出来，将精力回归创意...</div>
+              
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7719108826108051977/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-14 18:02</div>
+              <div class="section-title">南方日报的微博</div>
+              <div class="section-body">微博正文：【全屋定制“多层板”变“颗粒板”？欧派门店：工作失误】#花4万元全屋定制多层板变颗粒板##欧派回应全屋定制多层板变颗粒板# 近日，广州市民魏先生向记者反映，其在欧派购买的全屋定制产品花费了四万余元，收到货后却发现“货不对板”。“我定制的是多层板，收到的却是颗粒板。”魏先生说，他觉得困惑的是，一开始发现是颗粒板后，门店称只有一两个房间下错单，没想到后来发现全部都是颗粒板，“中间他们的说法多...</div>
+              
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5376087297364664" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-14 15:08</div>
+              <div class="section-title">严冬之下，定制家居的渠道正青黄不接_欧派_索菲亚_装企</div>
+              <div class="section-body">今年前三季，9家上市公司2026年前三季度的总营收约233亿元，但净利润只有1.9亿元，行业净利率压到了不足1%。这其中，欧派营收93亿，净利润6.03亿，跌去三分之二；索菲亚营收53亿，净利润1.70亿，缩水四分之三；志邦、金牌、尚品宅配、好莱客四家直接亏损。截取2026年1-9月这个时间段来看，9个品牌、9个月加起来的净利总额，还不足欧派在高峰期单季利润的五分之一(欧派家居2021年第三季利润...</div>
+              
+              <div class="source-link">来源：<a href="https://m.sohu.com/a/1114595063_664244/" target="_blank" rel="noopener noreferrer">sohu.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-14 15:08</div>
+              <div class="section-title">社区</div>
+              <div class="section-body">热门 艾肯家电网 今天 15:08 严冬之下，定制家居的渠道正青黄不接 今年前三季，9家上市公司2026年前三季度的总营收约233亿元，但净利润只有1.9亿元，行业净利率压到了不足1%。这其中，欧派营收93亿，净利润6.03亿，跌去 ff526：新房没了，旧渠道失效，新渠道还没扛起来，太难了 想你所想做你所做：欧派索菲亚这业绩也太惨了，行业净利率不到1% dongdong215：新房市场没了，旧渠...</div>
+              
+              <div class="source-link">来源：<a href="https://t.10jqka.com.cn/m/guba/300616/client.html?action=ymtz%5Eurl=https%3A%2F%2Ft.10jqka.com.cn%2Flgt%2Fmain%2Ffrontend-main-service%2Ftopic%2Findex.html%3Fcode=Ta1mhih%5Ewebid=2804%5Efontzoom=no%5Emode=new" target="_blank" rel="noopener noreferrer">t.10jqka.com.cn</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-15 09:21:39</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

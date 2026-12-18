@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月17日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月17日 · 星期四</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-16 07:52</div>
+              <div class="section-title">2026-2032全球全屋定制行业调研:趋势全解析</div>
+              <div class="section-body">据恒州诚思调研，2025年全球全屋定制收入规模约<span class="hl">621.2亿元</span>，预计2032年将接近<span class="hl">986.2亿元</span>，2026-2032年CAGR为<span class="hl">6.7%</span>。中国作为成熟市场，旧房翻新成为核心增量来源，半定制模式兼顾规模效率，设计生产一体化正重塑行业成本结构。</div>
+              <div class="insight">💡全球全屋定制稳步增长，存量房翻新与半定制模式成为破局关键，设计生产一体化是未来降本增效的核心壁垒。</div>
+              <div class="source-link">来源：<a href="https://m.11467.com/product/d58536483.htm" target="_blank" rel="noopener noreferrer">11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-15 00:00</div>
+              <div class="section-title">中国全屋定制行业发展趋势及前景分析.docx-原创力文档</div>
+              <div class="section-body">报告指出中国全屋定制行业正从增量扩张转向存量提质。未来核心发展趋势聚焦于三大方向：一是存量市场的焕新需求爆发；二是整家一体化模式深化，提供柜墙门家具协同方案；三是头部企业加速全球化布局，寻找海外新增量。</div>
+              <div class="insight">💡行业进入存量博弈期，整家一体化与出海布局成为头部企业跨越周期的双引擎，中小企需找准细分生态位。</div>
+              <div class="source-link">来源：<a href="https://max.book118.com/html/2026/1214/8037074131011004.shtm" target="_blank" rel="noopener noreferrer">max.book118.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-15 00:00</div>
+              <div class="section-title">2027年家居行业全屋定制方案.docx - 人人文库</div>
+              <div class="section-body">2027年家居行业全屋定制将迈向多元化与精细化。消费者需求从单一功能满足升级为注重设计感、品质、环保及智能化体验。产品端呈现个性化、智能化、模块化特征，智能家居系统与定制家居的深度融合将成为标配。</div>
+              <div class="insight">💡智能化与模块化深度融合是产品创新主线，企业需从“卖柜子”向“提供智能生活空间解决方案”转型。</div>
+              <div class="source-link">来源：<a href="https://www.renrendoc.com/paper/543987937.html" target="_blank" rel="noopener noreferrer">renrendoc.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-15 08:40</div>
+              <div class="section-title">兔宝宝官方微博的微博</div>
+              <div class="section-body">兔宝宝整家定制旗舰店升级空间体验，主打门、墙、柜一体化协调设计。从基材、花色、五金到配套软装统一规划，全套方案打通。门店提供ENF级板材实物触摸比对，强调高级感源于空间秩序与整体逻辑，而非单纯堆砌昂贵材料。</div>
+              <div class="insight">💡兔宝宝深化“门墙柜一体化”战略，通过全链路统一规划与实物体验，提升整家定制的空间质感与终端转化率。</div>
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5376308164689988" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-15 00:42</div>
+              <div class="section-title">ENF级安心板材-淘宝逛一逛</div>
+              <div class="section-body">千年舟ENF级免漆生态板打通线上电商与局部翻新场景。消费者可通过淘宝下单，工厂提供激光精切与顺丰包邮到家服务，实现当天收货当天组装。该模式精准切入老房翻新与局部改造痛点，以透明价格和高效交付满足C端零售需求。</div>
+              <div class="insight">💡千年舟借力电商渠道切入C端局部翻新市场，以“板材+精切+配送”闭环模式，开辟板材零售新增长极。</div>
+              <div class="source-link">来源：<a href="https://guangtao.taobao.com/topic-191005123.html" target="_blank" rel="noopener noreferrer">guangtao.taobao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-14 12:11</div>
+              <div class="section-title">西山区永昌街道儿童房全屋定制看板材环保和边角安全，艾依格定制商家了解_昆明_柜体</div>
+              <div class="section-body">艾依格等定制品牌聚焦儿童房全屋定制，强调ENF级环保与边角安全设计。针对有孩及备孕家庭，指出环保不能仅看门板，需核实柜体板、封边胶及辅材的全链条ENF级标准，警惕“局部达标”陷阱，推动行业环保标准透明化。</div>
+              <div class="insight">💡艾依格深耕母婴细分赛道，以全链条ENF级环保和细节安全设计建立信任壁垒，引领儿童房定制标准升级。</div>
+              <div class="source-link">来源：<a href="https://m.sohu.com/a/1114516027_123007318/" target="_blank" rel="noopener noreferrer">sohu.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-15 00:00</div>
+              <div class="section-title">Luxury Furniture Market Growth, Trends, and Scope by 2035</div>
+              <div class="section-body">全球奢华家具市场展现强劲增长潜力。2025年市场规模达<span class="hl">343亿美元</span>，预计2026年增至<span class="hl">363.2亿美元</span>，到2035年将攀升至<span class="hl">608.3亿美元</span>。高端定制与奢华家居成为高净值人群消费升级的核心赛道。</div>
+              <div class="insight">💡奢华家具市场CAGR显著，高净值人群对极致设计与稀缺材质的需求，为高端定制品牌提供高溢价增长空间。</div>
+              <div class="source-link">来源：<a href="https://www.marketresearchfuture.com/reports/luxury-furniture-market-1305" target="_blank" rel="noopener noreferrer">marketresearchfuture.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-14 10:14</div>
+              <div class="section-title">广西正规的新中式家居定制公司怎么选?子固家家居全产业链整装项目解析 - 台州19楼(更新时间:2026-12-14 10:14:02)</div>
+              <div class="section-body">新中式与宋式美学家居定制成为区域市场关注焦点。改善型需求逐步取代刚需成为主力，消费者更在意空间风格整体性与材质环保。子固家家居等品牌依托全产业链优势，将东方美学与现代环保板材结合，打造差异化整装项目。</div>
+              <div class="insight">💡新中式美学契合改善型客群文化觉醒，全产业链整合能力是落地东方美学、实现差异化竞争的关键。</div>
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-947786/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-15 00:00</div>
+              <div class="section-title">2026年全屋定制行业产品创新趋势报告.docx - 人人文库</div>
+              <div class="section-body">智能家居系统定制成为全屋定制行业新增长赛道。企业开始将智能设备与家居设计深度融合，提供包含窗帘、地板、墙面及智能控制在内的配套定制服务。同时，可持续性与环保性成为设计核心，可回收材料应用比例将大幅提升。</div>
+              <div class="insight">💡智能全屋定制与绿色可持续材料是两大蓝海，跨界融合智能硬件与环保新材是抢占未来市场的差异化利器。</div>
+              <div class="source-link">来源：<a href="https://www.renrendoc.com/paper/543983458.html" target="_blank" rel="noopener noreferrer">renrendoc.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-15 00:00</div>
+              <div class="section-title">2026年全屋定制行业市场布局报告.docx - 人人文库</div>
+              <div class="section-body">全屋定制行业竞争加剧，企业需构建多维竞争策略。核心包括：通过新型材料与独特设计推动产品创新；加强品牌宣传提升美誉度；积极拓展线上线下全渠道以提高市场覆盖率；并通过提升全链路服务能力，构建从设计到安装的闭环体验。</div>
+              <div class="insight">💡单一产品优势已失效，企业必须构建“产品+品牌+全渠道+服务”的四维护城河，方能应对存量市场的激烈内卷。</div>
+              <div class="source-link">来源：<a href="https://www.renrendoc.com/paper/543980675.html" target="_blank" rel="noopener noreferrer">renrendoc.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-16 00:00</div>
+              <div class="section-title">2026年全屋定制行业竞争格局及发展策略分析.docx - 人人文库</div>
+              <div class="section-body">个性化定制成为行业不可逆的主流趋势。消费者不再满足于标准化产品，追求契合独特需求与审美的家居方案。这要求企业必须升级柔性生产线，提升设计软件的渲染与拆单能力，实现前端个性化设计与后端规模化高效生产的完美平衡。</div>
+              <div class="insight">💡个性化需求倒逼后端制造升级，前端设计软件与后端柔性智造的深度打通，是定制企业降本增效的核心命题。</div>
+              <div class="source-link">来源：<a href="https://www.renrendoc.com/paper/544078488.html" target="_blank" rel="noopener noreferrer">renrendoc.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-16 00:00</div>
+              <div class="section-title">Selling Whole Home Makeovers | Features | Floor Covering Weekly</div>
+              <div class="section-body">海外家居市场正经历从单一产品向整体解决方案的转型。全屋翻新不再局限于地板或单件家具，而是强调整体空间风格的统一与生活方式的重塑。这要求企业具备跨品类整合能力，提供从设计、产品到施工的一站式服务。</div>
+              <div class="insight">💡“全屋翻新”向“整体空间重塑”演进，具备跨品类整合与一站式交付能力的企业，将在存量房改造浪潮中占据主导。</div>
+              <div class="source-link">来源：<a href="https://www.floorcoveringweekly.com/main/features/selling-whole-home-makeovers-47450" target="_blank" rel="noopener noreferrer">floorcoveringweekly.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-17 09:18:57</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

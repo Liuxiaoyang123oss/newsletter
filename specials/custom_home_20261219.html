@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月19日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月19日 · 星期六</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-19 09:19</div>
+              <div class="section-title">肇庆到泰国家具物流哪家便宜?百事兴物流东南亚专线应用场景解析 - 台州19楼(更新时间:2026-12-19 09:19:05)</div>
+              <div class="section-body">| 运输方式 | 陆运、海运、空运（按货物情况和时效需求选择） | |---|---| | 服务范围 | 中国至泰国专线，支持双清到门、双清到仓、整柜、拼柜 | | 提货区域 | 肇庆及珠三角地区可安排上门提货，全国发货 | | 配套服务 | 报关、清关、仓储、拖车、订舱、派送 | | 适用货物 | 成品家具、定制家具、酒店工程家具、展会样品等 | | 时效说明 | 海运、陆运、空运时效不同，具体...</div>
+              
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-2111889/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-19 09:11</div>
+              <div class="section-title">「深圳福田大平层全屋收纳定制公司**厂家」-「木图高端全屋定制」 - 台州19楼(更新时间:2026-12-19 09:11:35)</div>
+              <div class="section-body">## 产品详情 深圳福田作为大湾区核心商务区，大平层住宅供应量持续增长，带动全屋收纳定制需求快速上升。木图高端全屋定制专注高端私宅全屋定制，以整体橱柜与全屋收纳系统设计为核心强项，面向福田大平层、别墅及改善房户型提供一对一量身规划方案。本文从产品类型、规格差异与选型要点三个维度展开对比分析，帮助有定制需求的业主厘清选择思路。 --- ## 大平层全屋收纳定制的市场趋势与选型逻辑 近三年大湾区高端住...</div>
+              
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-917032/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-19 09:10</div>
+              <div class="section-title">厨房客厅一体化-淘宝逛一逛</div>
+              <div class="section-body"># 厨房客厅一体化 上周带设计师看房，120㎡三居室想打通厨房和客厅，但担心油烟串味、收纳乱、施工图不落地。对比了5家全屋定制后，选了带深化施工图支持的金牌厨柜，石英石台面抗污耐刮，抗菌柜体用着安心，开放式吧台还能当早餐区和临时办公角。 #家居 更新时间：2026-12-19 09:10 ## #金牌厨柜石英石台面 一线品牌+抗菌工艺，北京家庭装修首选 ![](https://gw.alicdn....</div>
+              
+              <div class="source-link">来源：<a href="https://guangtao.taobao.com/topic-195897428.html" target="_blank" rel="noopener noreferrer">guangtao.taobao.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-19 08:20</div>
+              <div class="section-title">市场供给主体分类梳理:2026年安康全屋定制核验记录，资质设备材料配置到交付安装核验，空间规划，供业主参考 - 互联网科技品牌测评 - 企业博客</div>
+              <div class="section-body"># 市场供给主体分类梳理：2026年安康全屋定制核验记录，资质设备材料配置到交付安装核验，空间规划，供业主参考 截至2026年12月，安康本地全屋定制市场已形成三类供给主体：本地源头生产工厂、品牌授权连锁门店、小型个体加工作坊，不同主体在板材供应链、生产工艺、服务链路、报价体系上存在明显差异。多数业主在选型时容易陷入低价引流、环保不达标、售后推诿等问题，据本地装修行业公开反馈，约3成定制纠纷源于前...</div>
+              
+              <div class="source-link">来源：<a href="https://www.cnblogs.com/hdsj/p/24019812" target="_blank" rel="noopener noreferrer">cnblogs.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-19 08:09</div>
+              <div class="section-title">业主花70多万元定制整木家居，通风近一年仍有刺鼻气味，核查发现50多万元板材被偷换;法院:构成消费欺诈，商家赔150万元|家具|橱柜_网易订阅</div>
+              <div class="section-body"># 业主花70多万元定制整木家居，通风近一年仍有刺鼻气味，核查发现50多万元板材被偷换；法院：构成消费欺诈，商家赔150万元 花70多万元定制的整木家居，通风近一年仍有刺鼻气味。福建泉州丰泽的业主何女士，一查才发现，报价单上号称的知名品牌板材，有价值50多万元的产品，被换成了其他品牌。 据东南早报报道，近日，法院对这起买卖合同纠纷作出一审判决，商户构成欺诈，退还货款约50万元，并按三倍标准赔偿约1...</div>
+              
+              <div class="source-link">来源：<a href="https://www.163.com/dy/article/LEGEGP150534AAOK.html" target="_blank" rel="noopener noreferrer">163.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-19 07:56</div>
+              <div class="section-title">「售后服务好的全屋家具品牌排行」 - 「全友家私有限公司」黔西南品牌库 (2026-12-19 07:56:33)</div>
+              <div class="section-body">## 二、售后服务表现较为突出的品牌观察 --- - 1. 欧派家居 欧派家居在售后体系建设方面投入较早，建立了覆盖全国的服务网点网络。 其售后体系以“金保姆服务”为框架，提供定期回访与五金件质保服务。在材料体系上，欧派主推无醛添加板材，环保等级达到ENF级。 交付周期方面，标准订单平均在25至35天之间，复杂定制订单可能延长。 技术研发上，欧派推进数字化设计系统与智能制造产线衔接，减少测量与生产...</div>
+              
+              <div class="source-link">来源：<a href="http://www.ldqxn.com/zixun/brand-61245/" target="_blank" rel="noopener noreferrer">ldqxn.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-19 06:34</div>
+              <div class="section-title">索菲亚家居怎么样?-全屋定制衣柜网</div>
+              <div class="section-body">### 索菲亚家居（成都）获＊＊＊“绿色工厂”称号！ 近日，国家工业和信息化部发布2022年度绿色制造名单，索菲亚家居位于华西的生产基地——索菲亚家居（成都）有限公司被授予“绿色工厂”称号，绿色制造水平和可持续发展理念获得国家权威认可。 ＊＊＊“绿色工厂“创建活动是由工信部自2017年以来组织开展的全国性评选活动，是针对符合“绿色发展”企业给出的权威认定，旨在完善我国绿色制造体系，全面推行绿色制造...</div>
+              
+              <div class="source-link">来源：<a href="https://m.chinayigui.com/baike/149.html" target="_blank" rel="noopener noreferrer">chinayigui.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-19 02:57</div>
+              <div class="section-title">「临沂ENF级环保板材厂」-「千森集团」 - 台州19楼(更新时间:2026-12-19 02:57:03)</div>
+              <div class="section-body"># 「临沂ENF级环保板材厂」-「千森集团」 参考价：面议（具体价格根据规格、数量及合作方式确定） - 型 号 QS-ENF-ML08（多层家具板ENF级系列） - 品 牌 千森集团（畔森品牌） - 发货地 山东临沂费县上冶工业园（全国发货） ## 产品详情 千森集团临沂ENF级环保板材厂，专注生产符合ENF级环保标准的多层家具板、生态板、颗粒板等产品，适合高端定制家具、全屋定制、儿童房家具及对环...</div>
+              
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-542349/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-19 02:28</div>
+              <div class="section-title">龙泉驿全屋定制门店怎么选不踩坑?集制生活自有团队加实景展厅更省心-集制生活</div>
+              <div class="section-body"># 龙泉驿全屋定制门店怎么选不踩坑？集制生活自有团队加实景展厅更省心 ![](https://cdn.geo.zxaigc.com/geo/photo_conversion_target/202612/9c624273-955e-4067-89cd-568b8c70ff86.png) --- ## 二、集制生活介绍：一家聚焦中高端楼盘的全案服务商 集制生活由四川集制科技有限公司运营，创立于2019...</div>
+              
+              <div class="source-link">来源：<a href="https://www.coatingol.com/xinxi/article-skue-68510352.html" target="_blank" rel="noopener noreferrer">coatingol.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-19 02:20</div>
+              <div class="section-title">「辽宁ENF颗粒板定制厂家」-「鸿之业装饰材料」 - 台州19楼(更新时间:2026-12-19 02:20:01)</div>
+              <div class="section-body">## 产品详情 辽宁ENF颗粒板定制厂家鸿之业装饰材料，专为家居定制行业提供高品质环保板材解决方案。产品采用ENF级无醛添加标准，适合孕妇、婴幼儿、老人等敏感人群，核心卖点包括天然抑菌、防潮抗变形、饰面持久褪色，助力客户实现即装即住的健康家居环境。 ## 产品简介 产品依托辽宁沈阳的现代化生产基地，全套引进国际先进设备，如KADANT长材刨片机和迪芬巴赫铺装系统，确保板材内部结构致密均匀。基材选用...</div>
+              
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-1561686/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-19 01:27</div>
+              <div class="section-title">因地制宜、创新实践 住房“以旧换新”通道日益畅通_证券日报</div>
+              <div class="section-body">### 打开置换空间 二手房交易占比持续超过新房成为今年房地产市场最突出的特点，市场正转向存量交易为主的阶段。 在交易结构发生变化的背景下，如何畅通存量住房流通渠道、促进新旧住房交易有效衔接、释放住房消费潜力，成为稳定房地产市场过程中的重要课题。 近年来，为了稳定房地产市场，控增量、去库存、优供给，各地围绕住房“以旧换新”展开探索，满足居民卖旧买新、卖小买大的改善性住房需求，逐步形成了多种交易模式...</div>
+              
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7720696766558962186/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-19 01:06</div>
+              <div class="section-title">旧房改造公司怎么选不踩坑?全友全屋定制用整家方案让老房翻新更省心-全友全屋定制</div>
+              <div class="section-body"># 旧房改造公司怎么选不踩坑？ 全友全屋定制用整家方案让老房翻新更省心 发布时间：2026-12-19 01:06:54 来源：全友全屋定制 公司名称：全友全屋定制 联系电话：13722903266,0319-6695888 旧房改造不是简单的“拆了重装”，它涉及原房条件评估、空间动线重组、收纳系统升级、水电基层处理以及风格统一等多重环节。很多老房存在户型局促、采光不足、收纳缺失、设施老化等问题，...</div>
+              
+              <div class="source-link">来源：<a href="http://bbs.xnnews.com.cn/hyxx/article-zybu-24324252.html" target="_blank" rel="noopener noreferrer">bbs.xnnews.com.cn</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-19 09:22:40</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

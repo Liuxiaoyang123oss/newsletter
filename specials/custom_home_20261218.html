@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月18日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月18日 · 星期五</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-18 09:18</div>
+              <div class="section-title">上海印发“人工智能+消费”发展行动方案:培育具身智能机器人消费 加快智能终端创新</div>
+              <div class="section-body">上海市人民政府网站12月17日消息，上海市商务委、上海市经济信息化委、上海市发展改革委等八部门近日印发《加快上海市“人工智能+消费”发展行动方案(2026-2028年)》。《行动方案》明确，加速推动多模态智能体与AI手机、服务器、消费级机器人、AI眼镜等智能终端深度融合应用;支持研发具备多模态感知和场景自适应解决能力的具身机器人，建设一批智能机器人的展示、体验、实训和销售中心。 《行动方案》提出，...</div>
+              
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7720447139574252058/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-17 19:14</div>
+              <div class="section-title">陆铜华:以五位一体全链布局 赋能“好房子”走进日常_九派快讯</div>
+              <div class="section-body">千年舟新材科技集团... 伴随产业转型深入，大众居住需求不断迭代，千年舟打造“材、板、柜、居、筑”五位一体产业格局，受到行业广泛关注。谈及战略内核，陆铜华表示，五位一体绝非简单的业务叠加，而是以一张好板为起点，沿着人居需求形成有序的价值延伸:材是基础，板是载体，柜是功能，居是场景，筑是系统。 陆铜华介绍，依托统一的研发体系、供应链体系以及全链路品质管控体系，千年舟锚定“绿色健康家”这一产品价值基座...</div>
+              
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7720229780025344539/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-17 11:41</div>
+              <div class="section-title">欧派家具OPEN线上平台1.0首发:以开放重构渠道 以生态连接伙伴_环球网</div>
+              <div class="section-body">## 开放、伙伴、生态，打造家具产业数字化转型行业典范 欧派家居集团总裁营销助理 任建军 欧派的开放并非姿态，而是战略:产品力、供应链力、品牌力等多年沉淀的核心能力，将通过平台向伙伴开放，从企业独享转为行业共享。独行快，众行远——存量竞争中，领军者的价值不在于守住赛道，而在于把赛道做宽、把生态做大。 这份底气，来自三十余年的产业积淀。1994年从整体橱柜起家，欧派把“定制”做成行业标准，成为行业首...</div>
+              
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7720113029954470415/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-17 06:45</div>
+              <div class="section-title">家私家具产业人工智能ai智能体系统</div>
+              <div class="section-body">## 方案概述 在家私家具产业竞争日趋激烈的当下，企业面临产品同质化严重、设计创新不足、生产流程复杂、供应链管理低效、客户个性化需求难以满足等问题。家私家具产业人工智能AI智能体系统融合大数据分析、机器学习、计算机视觉、物联网、自然语言处理等先进技术，构建覆盖家具产品全生命周期的智能化管理平台，旨在推动设计创新、优化生产流程、提升供应链协同效率、增强客户服务体验，助力企业实现数字化转型，提升核心竞...</div>
+              
+              <div class="source-link">来源：<a href="https://m.11467.com/product/d40789944.htm" target="_blank" rel="noopener noreferrer">11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-17 06:33</div>
+              <div class="section-title">2026广州定制家居展览会丨AI家居携手酷家乐重磅发布“新一代AI智家”系统 视频</div>
+              <div class="section-body">![](https://img25.11467.com/2025/04-11/4243276058.jpg) ![](https://img25.11467.com/2025/04-11/4103690842.jpg) ![](https://img25.11467.com/2025/04-01/3628044717.jpg) 2026广州定制家居展览会丨AI家居携手酷家乐重磅发布“新一代AI智家...</div>
+              
+              <div class="source-link">来源：<a href="https://m.11467.com/product/d38942679.htm" target="_blank" rel="noopener noreferrer">11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-17 04:15</div>
+              <div class="section-title">轻高定全屋定制费用多少?武氏家居为你解答 - 八方资源网</div>
+              <div class="section-body">## 轻高定全屋定制费用构成 轻高定全屋定制的费用并非单一标准，通常由板材选材、工艺复杂度、五金配件、设计服务、安装运输等多项因素综合决定。不同于普通定制按投影面积简单计价，轻高定较注重非标造型、环保等级与细节收口，因此计价较为细致，常见计价方式包含投影面积计价、展开面积计价与整屋打包计价三种模式。 投影面积计价是市场常见的报价方式，按柜体宽度乘以高度计算面积，单价通常包含柜体板材、基础五金与常规...</div>
+              
+              <div class="source-link">来源：<a href="https://info.b2b168.com/s168-321655616.html" target="_blank" rel="noopener noreferrer">info.b2b168.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-17 00:00</div>
+              <div class="section-title">HomeLane Boosts Efficiency With Unified Data Architecture | Business Intelligence Curated</div>
+              <div class="section-body">### Emerging Technologies and Shifting Consumer Expectations The rise of the phygital experience is merging online design consultations with physical experience centers, driven by consumer demand for ...</div>
+              
+              <div class="source-link">来源：<a href="https://bicurated.com/data-analytics-and-visualization/homelane-boosts-efficiency-with-unified-data-architecture/" target="_blank" rel="noopener noreferrer">bicurated.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-16 22:18</div>
+              <div class="section-title">杭州附近全屋定制整体方案定做公司推荐:杭州慕宸慕勒品牌管理有限公司轻高定全屋定制整体方案 - 临安19楼(更新时间:2026-12-16 22:18:10)</div>
+              <div class="section-body"># 杭州附近全屋定制整体方案定做公司推荐：杭州慕宸慕勒品牌管理有限公司轻高定全屋定制整体方案 - 型 号 MCMO-QW-2024（门墙柜一体化高定系列） - 品 牌 慕宸慕勒（杭州慕宸慕勒品牌管理有限公司） 发货地 浙江省杭州市西湖区 | 基材环保等级 | ENF级与F4星双重标准（以实物检测报告为准） | |---|---| | 板材与胶黏剂 | 自主研发大豆生物胶，低气味配方 | | 产品体...</div>
+              
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-1267942/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-16 19:52</div>
+              <div class="section-title">徐汇整装全案设计报价 -【青砚里全屋定制】 - 台州19楼(更新时间:2026-12-16 19:52:19)</div>
+              <div class="section-body">## 产品详情 徐汇整装全案设计报价，是青砚里全屋定制面向上海徐汇区及周边业主推出的一站式整家定制服务方案。该方案涵盖从上门量房、户型设计、全屋柜体定制到软装陈设与安装售后的完整链路，适合刚需自住、宝妈家庭以及追求品质与透明报价的装修业主。核心卖点在于本地源头工厂直供、报价清单化、全链路闭环交付，让整装预算花在板材、工艺与服务本身。 ### 徐汇整装全案设计报价一般包含哪些内容？ 很多业主在咨询时...</div>
+              
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-291056/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-16 17:45</div>
+              <div class="section-title">山东青岛现代简约全屋定制厂家-即遇高定主营现代简约全屋定制/护墙板/衣柜定制||联系方式4008788315|服务市南|市北|黄岛|崂山|李沧(更新时间:2026-12-16 17:45:27)</div>
+              <div class="section-body">## 即遇高定 · 青岛站产品与服务解决方案 集研发、生产、销售、供货与服务于一体，主营现代简约全屋定制、护墙板、衣柜定制。 主营：现代简约全屋定制、护墙板、衣柜定制｜服务：市南、市北、黄岛、崂山、李沧、城阳、即墨、胶州、平度、莱西 电话咨询：4008788315 --- ### 关于即遇高定 即遇高定是专注全屋整家轻高定的家居品牌，拥有多年全屋定制行业积淀，布局四大生产基地，厂房总面积近4万平方...</div>
+              
+              <div class="source-link">来源：<a href="http://6g2gmd93.b2b.waaku.com/" target="_blank" rel="noopener noreferrer">6g2gmd93.b2b.waaku.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-16 15:34</div>
+              <div class="section-title">「杭州专业整装全屋定制公司哪家好」-「杭州慕宸慕勒品牌管理有限公司」 - 临安19楼(更新时间:2026-12-16 15:34:28)</div>
+              <div class="section-body">## 产品详情 本次项目案例来自杭州萧山区一套建筑面积约180㎡的大平层住宅，业主为三代同堂的五口之家。业主的核心诉求是：整装全屋定制要做到门墙柜一体化、环保等级高、收纳够用，同时预算控制在合理区间，不要为品牌溢价买单。杭州慕宸慕勒品牌管理有限公司以「轻高定」定位承接该项目，用一套可量化的整装方案回应了「杭州专业整装全屋定制公司哪家好」这一常见疑问——答案不在口号里，而在从量房到交付的每个环节。 ...</div>
+              
+              <div class="source-link">来源：<a href="https://linan.19lou.com/pinpai/chanpin-401850/" target="_blank" rel="noopener noreferrer">linan.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-16 13:35</div>
+              <div class="section-title">「杭州有实力的高端全屋定制公司报价」-「杭州慕宸慕勒品牌管理有限公司」 - 台州19楼(更新时间:2026-12-16 13:35:56)</div>
+              <div class="section-body">| 基材环保等级 | ENF级与F4星双重标准（以实物检测报告为准） | |---|---| | 饰面工艺 | PET、准分子、实木贴皮等多种可选 | ## 产品详情 该案例面向对环保、收纳... --- ## 需求分析：从「添柜子」到「整屋系统设计」 慕宸慕勒设计团队上门量房后，与业主进行了两轮需求沟通，梳理出以下核心诉求： - 全屋六大空间（玄关、客厅、餐厅、主卧、儿童房、书房）统一风格，门、...</div>
+              
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-984229/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-18 09:19:39</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

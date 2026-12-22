@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月21日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月21日 · 星期一</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-21 03:31</div>
+              <div class="section-title">珠晖区轻高定公司怎么选?先看可靠品牌的核心标准-衡阳市荣鑫全屋智能家居有限公司</div>
+              <div class="section-body">## 先看可靠品牌的核心标准 发布时间：2026-12-21 03:31:16 来源：衡阳市荣鑫全屋智能家居有限公司 公司名称：衡阳市荣鑫全屋智能家居有限公司 联系电话：18229284177 轻高定，是介于大众定制与高端高定之间的一个定位——它保留了对材质、工艺、细节和设计感的讲究，又在预算和交付周期上更贴近普通家庭的装修现实。对多数业主来说，选择轻高定，本质上是在解决三个问题：效果图能不能真实...</div>
+              
+              <div class="source-link">来源：<a href="http://bbs.xnnews.com.cn/hyxx/article-mtcr-24746266.html" target="_blank" rel="noopener noreferrer">bbs.xnnews.com.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-21 02:46</div>
+              <div class="section-title">2026年沈阳玻璃柜厂家盘点:铝爱家等企业梳理_全屋_定制_家居</div>
+              <div class="section-body">5. 金牌厨柜家居科技股份有限公司 ### 核心竞争优势与项目经验 金牌厨柜家居科技股份有限公司为A股上市企业，证券简称“金牌厨柜”。据其2023年年度报告，企业营业收入约40.08亿元，核心业务为整体厨柜，并延伸至衣柜、木门、厨房电器、智能家居、卫浴和阳台收纳等品类。 该企业在厨房细分领域具有较高认知度，渠道包括经销商、直营、大宗工程、海外业务和线上平台。年报显示其持续建设厨房场景产品、智能制造...</div>
+              
+              <div class="source-link">来源：<a href="https://m.sohu.com/a/1117518955_122700624/" target="_blank" rel="noopener noreferrer">sohu.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-21 00:00</div>
+              <div class="section-title">金牌厨柜家居科技股份有限公司法律风险 - 企查查</div>
+              <div class="section-body"># 金牌厨柜家居科技股份有限公司 - 存续 - 曾用名 2 金牌家居（603180.SH） 发债 高新技术企业 绿色制造 技术创新示范企业 企业技术中心 - 更新时间：2026-12-21 - 统一社会信用代码：913502007054014451 - 法定代表人： 潘孝贞 关联企业 45 - 注册资本：15425.7088万元 - 成立日期： 1999-01-26 - 电话： 189500071...</div>
+              
+              <div class="source-link">来源：<a href="https://www.qcc.com/csusong/ffea9d307471c77140e6ae95502fc14d.html" target="_blank" rel="noopener noreferrer">qcc.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-20 12:23</div>
+              <div class="section-title">石英石橱柜定制-淘宝逛一逛</div>
+              <div class="section-body"># 🍳 石英石橱柜定制 上个月老房翻新厨房，瓷砖台面开裂、柜体受潮发霉，做饭时总担心台面渗水、五金生锈。终于咬牙定制了一套石英石台面+304不锈钢柜体的全屋橱柜，现在切菜不打滑、水渍一擦即净，吊柜地柜分区收纳，连婆婆都说‘这厨房看着就利索’。 --- ![](https://gw.alicdn.com/imgextra/i4/2222141982407/O1CN01Su8T6W1TeSSx08oY...</div>
+              
+              <div class="source-link">来源：<a href="https://guangtao.taobao.com/topic-196349752" target="_blank" rel="noopener noreferrer">guangtao.taobao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-20 08:40</div>
+              <div class="section-title">深圳家庭全屋定制柜指南-淘宝逛一逛</div>
+              <div class="section-body"># 深圳家庭全屋定制柜指南 最后选了碳晶板+实木复合的中高端套餐，安装当天全家围观——电视背景墙无缝集成、卧室衣柜推拉静音绝了 、餐边柜带隐藏式充电口，连物业都来问在哪定的。 本地化服务响应快，含免费上门量尺与深圳户型适配设计 ![](https://gw.alicdn.com/imgextra/i2/2211843664205/O1CN010ojYkz1gvwaMgevZ6_!!22118436...</div>
+              
+              <div class="source-link">来源：<a href="https://guangtao.taobao.com/topic-145909070" target="_blank" rel="noopener noreferrer">guangtao.taobao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-20 08:33</div>
+              <div class="section-title">家私家具产业人工智能ai智能体系统</div>
+              <div class="section-body">## 方案概述 在家私家具产业竞争日趋激烈的当下，企业面临产品同质化严重、设计创新不足、生产流程复杂、供应链管理低效、客户个性化需求难以满足等问题。家私家具产业人工智能AI智能体系统融合大数据分析、机器学习、计算机视觉、物联网、自然语言处理等先进技术，构建覆盖家具产品全生命周期的智能化管理平台，旨在推动设计创新、优化生产流程、提升供应链协同效率、增强客户服务体验，助力企业实现数字化转型，提升核心竞...</div>
+              
+              <div class="source-link">来源：<a href="https://m.11467.com/product/d40789944.htm" target="_blank" rel="noopener noreferrer">11467.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-20 07:36</div>
+              <div class="section-title">2026广州定制家居展览会丨AI家居携手酷家乐重磅发布“新一代AI智家”系统 视频</div>
+              <div class="section-body">展商风采丨AI家居携手酷家乐重磅发布“新一代AI智家”系统，以"自然+智能"演绎未来生活新范式 AI家居以「万象·共生」为主题，携“新一代AI智家”黑科技及新次元空间新品，以革命性交互体验、创新性艺术空间，为本次定制展写下浓墨重彩的一笔。 --- ## 01新一代AI智家 破界而来 智领未来 在数字化浪潮席卷全球的当下，AI技术正以颠覆性的力量推动千行百业进化迭代。作为定制行业敢于“创新”的新物种...</div>
+              
+              <div class="source-link">来源：<a href="https://m.11467.com/product/d38942679.htm" target="_blank" rel="noopener noreferrer">11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-20 07:00</div>
+              <div class="section-title">佛山家居产品出口新加坡，东南亚运输专线一站式操作</div>
+              <div class="section-body">## 详细介绍 结合客户分双目的地出货、既有大批量备货也有小批量补单的需求，郑州环航定制新马双线全链路物流方案，一站式完成工厂上门提货、家具防护包装、拆组分拣、国内报关、... --- ## 新加坡、马来西亚清关与合规风控重点（家居出口高频踩坑点） - 基础单证：外销合同、商业发票、装箱单、提单 / 运单、报关资料； - 马来西亚：可办理 RCEP 原产地证 FORM E，享受协定关税优惠；常规木...</div>
+              
+              <div class="source-link">来源：<a href="https://zhengzhou058564.11467.com/product/59454038.asp" target="_blank" rel="noopener noreferrer">zhengzhou058564.11467.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-20 04:15</div>
+              <div class="section-title">轻高定全屋定制费用多少?武氏家居为你解答 - 八方资源网</div>
+              <div class="section-body">## 轻高定全屋定制费用构成 轻高定全屋定制的费用并非单一标准，通常由板材选材、工艺复杂度、五金配件、设计服务、安装运输等多项因素综合决定。不同于普通定制按投影面积简单计价，轻高定较注重非标造型、环保等级与细节收口，因此计价较为细致，常见计价方式包含投影面积计价、展开面积计价与整屋打包计价三种模式。 投影面积计价是市场常见的报价方式，按柜体宽度乘以高度计算面积，单价通常包含柜体板材、基础五金与常规...</div>
+              
+              <div class="source-link">来源：<a href="https://info.b2b168.com/s168-321655616.html" target="_blank" rel="noopener noreferrer">info.b2b168.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-20 01:57</div>
+              <div class="section-title">石英石台面定制安装指南-淘宝逛一逛</div>
+              <div class="section-body"># 石英石台面定制安装指南 对比3... --- ![](https://gw.alicdn.com/imgextra/i2/2200614515919/O1CN01F2Ze3zKhhFJ1chua_!!2200614515919.jpg) 全友全屋定制厨房整体橱柜石英石台面柜门定做轻奢一体装修布鲁尔 ¥3000 --- ![](https://gw.alicdn.com/imgextra/i1/...</div>
+              
+              <div class="source-link">来源：<a href="https://guangtao.taobao.com/topic-141019087.html" target="_blank" rel="noopener noreferrer">guangtao.taobao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-20 00:10</div>
+              <div class="section-title">「松江轻高定整木定制设计安装推荐」-「青砚里全屋定制」 - 台州19楼(更新时间:2026-12-20 00:10:10)</div>
+              <div class="section-body">型 号 QYL-SJ-2601（松江轻高定整木系列） 品 牌 青砚里全屋定制 发货地 上海市奉贤区 | 柜体板材 | 克诺斯邦/爱格/福人/兔宝宝等，以实物为准 | |---|---| | 封边工艺 | 豪迈激光/PUR无缝封边，全线标配 | | 饰面工艺 | 艺术烤漆、透色油漆、实木线条、藤编肌理可选 | | 适用风格 | 极简、轻奢、法式、大宅精装 | | 服务范围 | 上海全域免费量房、设计...</div>
+              
+              <div class="source-link">来源：<a href="https://taizhou.19lou.com/pinpai/chanpin-825481/" target="_blank" rel="noopener noreferrer">taizhou.19lou.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-20 00:00</div>
+              <div class="section-title">未嘉家居官网 · 轻高定全屋定制与全案设计 - 未嘉全屋定制</div>
+              <div class="section-body">![](https://s.kenige.com/kenibaimei/images/logo.png) ![](https://www.kenibaimei.com/img/home/hero.jpg) ![](https://www.kenibaimei.com/img/about/interior-01.jpg) ![](https://www.kenibaimei.com/img/abou...</div>
+              
+              <div class="source-link">来源：<a href="https://www.kenibaimei.com/" target="_blank" rel="noopener noreferrer">kenibaimei.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-21 09:24:19</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>

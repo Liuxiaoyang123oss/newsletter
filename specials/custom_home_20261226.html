@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定制家居行业日报 | 2026年12月26日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3748;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .header .date {
+    font-size: 1rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: -24px auto 48px;
+    padding: 0 20px;
+  }
+  .section-header {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header-emoji {
+    font-size: 1.4rem;
+  }
+  .section-header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  .section-header-desc {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+  }
+  .news-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-number {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .section-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #764ba2;
+    background: #f0edff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+  .section-meta {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .section-body {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .hl {
+    background: #fef3c7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .insight {
+    background: #f8f9ff;
+    border-left: 4px solid #667eea;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #4c51bf;
+    line-height: 1.7;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    padding-left: 38px;
+  }
+  .insight::before {
+    content: "💡";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 1rem;
+  }
+  .source-link {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .source-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .source-link a:hover {
+    text-decoration: underline;
+  }
+  .empty-tip {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .footer {
+    text-align: center;
+    padding: 28px 20px 48px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+  .footer a { color: #667eea; text-decoration: none; }
+  @media (max-width: 640px) {
+    .header { padding: 40px 16px 36px; }
+    .header h1 { font-size: 1.5rem; }
+    .container { padding: 0 12px; }
+    .news-section { padding: 20px 18px 18px; }
+    .section-number { width: 28px; height: 28px; font-size: 0.8rem; line-height: 28px; }
+    .section-category { font-size: 0.8rem; padding: 3px 12px; }
+    .section-title { font-size: 1.05rem; }
+    .section-body { font-size: 0.9rem; }
+    .insight { font-size: 0.85rem; padding-left: 34px; }
+    .insight::before { left: 10px; top: 9px; font-size: 0.9rem; }
+    .section-header { flex-wrap: wrap; gap: 6px; }
+    .section-header-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏠 定制家居行业日报</h1>
+    <div class="date">2026年12月26日 · 星期六</div>
+    <div class="subtitle">全屋定制 · 全案设计 · 轻高定 · 存量旧改 · 环保板材 · 整装 · AI数字化 · 出海</div>
+  </div>
+  <div class="container">
+
+        <div class="section-header">
+          <span class="section-header-emoji">📊</span>
+          <span class="section-header-title">行业核心趋势</span>
+          <span class="section-header-desc">需求/产品/渠道/政策维度的行业大势</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-25 07:29</div>
+              <div class="section-title">海报观察丨从“房子更新”到“生活焕新”:山东的两本民生账_海报新闻</div>
+              <div class="section-body">住建部与商务部数据显示，今年全国预计实施城市更新项目近<span class="hl">4.8万</span>个，改造老旧小区<span class="hl">2.7万</span>个。同时，消费品以旧换新政策累计带动相关商品销售额超<span class="hl">2.4万亿</span>元，惠及超<span class="hl">3亿</span>人次。政策与民生红利正加速从文件走向实际消费落地，存量改造与换新需求爆发。</div>
+              <div class="insight">💡“房子更新”与“家电换新”双轮驱动，政策红利正实质性转化为家居消费增量，存量房焕新已成为拉动行业增长的核心宏观引擎。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7723016827822932522/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-24 20:08</div>
+              <div class="section-title">2026家居年终策划|2.1亿套老房待改家居企业如何发力局改赛道|住宅|家装|存量房|老旧小区_网易订阅</div>
+              <div class="section-body">艾瑞咨询白皮书显示，2026年全屋定制市场规模预计突破<span class="hl">6500亿</span>元。其中，存量房翻新和局部改造需求占比约<span class="hl">62.3%</span>，首次超过新房市场，对应规模突破<span class="hl">4000亿</span>元。东易日盛创始人指出，家装行业正从“全屋整装”全面转向“存量焕新”。</div>
+              <div class="insight">💡需求结构发生历史性逆转，存量翻新首次反超新房成为绝对主力，标志着定制家居行业正式迈入以“存量焕新”为主导的新周期。</div>
+              <div class="source-link">来源：<a href="https://www.163.com/dy/article/LEUJJL3I0519DFFO.html" target="_blank" rel="noopener noreferrer">163.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">1</span>
+              <span class="section-category">行业核心趋势</span>
+              <div class="section-meta">📅 2026-12-24 09:37</div>
+              <div class="section-title">中国经济网的微博</div>
+              <div class="section-body">我国房地产市场供求关系和交易结构发生重大变化，二手房交易占比持续超过新房，市场全面转向存量交易为主阶段。住建部等5部门集中出台8份文件，以项目公司制、主办银行制和现房销售制为重点，逐步改革完善房地产发展新模式基础性制度，告别“三高”模式。</div>
+              <div class="insight">💡房地产底层逻辑重构，从“高周转”增量开发转向“存量运营”与现房销售，家居企业必须适应二手房交易主导的新渠道与新客群。</div>
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5379584052956187" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🏢</span>
+          <span class="section-header-title">主流品牌关键动态</span>
+          <span class="section-header-desc">欧派、索菲亚、尚品宅配、我乐、好莱客、金牌等头部品牌</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-24 20:06</div>
+              <div class="section-title">2026家居年终策划|2.1亿套老房待改家居企业如何发力局改赛道|北京商报|住宅|欧派|存量|社区_手机新浪网</div>
+              <div class="section-body">面对2.1亿套老房待改的市场现状，以欧派为代表的头部定制家居企业正加速发力局改赛道。全国房龄25年以上住宅超<span class="hl">2.1亿</span>套，占城镇住宅总量<span class="hl">38.7%</span>。头部品牌通过整合供应链与社区服务，抢占存量房翻新与局部改造的新兴市场，推动行业向精细化运营转型。</div>
+              <div class="insight">💡头部定制品牌正凭借强大的供应链整合与品牌背书，降维打击传统局改游击队，加速抢占社区存量房翻新的核心入口。</div>
+              <div class="source-link">来源：<a href="http://finance.sina.cn/2026-12-24/detail-inkffwuc6930705.d.html" target="_blank" rel="noopener noreferrer">sina.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-24 20:05</div>
+              <div class="section-title">2026家居年终策划|2.1亿套老房待改家居企业如何发力局改赛道_腾讯新闻</div>
+              <div class="section-body">在局改赛道争夺中，三棵树加速渠道下沉与社区布局。截至今年10月，三棵树社区焕新店数量较上年底的<span class="hl">2000</span>余家实现大幅增长。品牌顺应“好房子”建设政策导向，以社区店为物理触点，精准捕获存量旧改加速释放的本地化、即时性服务需求，构建社区服务新生态。</div>
+              <div class="insight">💡涂料头部品牌跨界家居局改，通过高密度社区店布局抢占“最后一公里”，印证了渠道社区化、服务本地化是存量时代的制胜关键。</div>
+              <div class="source-link">来源：<a href="http://news.qq.com/rain/a/20261224A0GATY00" target="_blank" rel="noopener noreferrer">qq.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">2</span>
+              <span class="section-category">主流品牌关键动态</span>
+              <div class="section-meta">📅 2026-12-24 03:37</div>
+              <div class="section-title">2026优选盘龙区知名的全屋整装品牌门店哪家强?认准旧改专业度与一站式交付实力-云南豪景家居</div>
+              <div class="section-body">大信家居推出旧改品牌“大信家”，以旧房改造为切入点延伸至全屋整装。品牌独创「洗、修、局、旧、整」五字诀，依托大信家居全域供应链与工业设计中心，实现装修主材、家具、软装一站配齐与同步交付，专注存量房升级改造，打造差异化的一站式旧改专业度与交付实力。</div>
+              <div class="insight">💡传统定制巨头孵化独立旧改子品牌，通过“五字诀”标准化服务与全域供应链协同，旨在破解局改交付难题，构建第二增长曲线。</div>
+              <div class="source-link">来源：<a href="http://bbs.xnnews.com.cn/hyxx/article-popm-25209017.html" target="_blank" rel="noopener noreferrer">bbs.xnnews.com.cn</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">💎</span>
+          <span class="section-header-title">核心机会点</span>
+          <span class="section-header-desc">市场空白、增长赛道、差异化方向</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-24 23:49</div>
+              <div class="section-title">财悦儿的微博</div>
+              <div class="section-body">全国住房城乡建设工作会议明确定调，2027年将以适老化、无障碍改造为重点，鼓励居民开展既有住房装修和更新改造。政策重心从猛拉新房转向给老房子“动刀子”，明确将既有住房的适老化与无障碍升级作为未来几年的核心发力点，为家居企业指明了政策驱动下的确定性赛道。</div>
+              <div class="insight">💡适老化与无障碍改造从“可选”变为“必选”，政策明确兜底将催生银发经济下的家居适老改造千亿级蓝海，企业需提前布局适老产品线。</div>
+              <div class="source-link">来源：<a href="https://m.weibo.cn/detail/5379798484649212" target="_blank" rel="noopener noreferrer">weibo.cn</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-24 18:10</div>
+              <div class="section-title">存量时代的居住突围:如何用有限预算装出未来二十年的品质生活?</div>
+              <div class="section-body">中指研究院调研显示，居民对“好房子”的期待正从“面子”转向“里子”。<span class="hl">37%</span> 的受访者明确要求主卫干湿分离，而在漏水困扰人群中，卫生间漏水占比高达<span class="hl">36%</span>。存量卫生间翻新面临管道噪音、异味、马桶移位受限等痛点，改善型用户更愿意为解决“先天不足”与“后天老化”的隐蔽工程买单。</div>
+              <div class="insight">💡消费需求向“里子资产”倾斜，卫生间等高频痛点空间的局部焕新成为高毛利突破口，产品创新需聚焦解决漏水、隔音等隐蔽工程难题。</div>
+              <div class="source-link">来源：<a href="https://www.jia360.com/new/259854.html" target="_blank" rel="noopener noreferrer">jia360.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">3</span>
+              <span class="section-category">核心机会点</span>
+              <div class="section-meta">📅 2026-12-25 00:00</div>
+              <div class="section-title">2.1亿套老房催生局改风口，家居企业抢滩社区_众品家具网</div>
+              <div class="section-body">全国已有超过<span class="hl">2.1亿</span>套房龄在<span class="hl">25年</span>以上的住宅，约占城镇住宅总量的<span class="hl">38.7%</span>。随着“好房子”建设写入政策导向，巨大的存量旧改需求加速释放。局部改造因针对性强、预算可控，正成为家居企业争抢的新赛道，众多品牌通过推出极速焕新、社区店等模式抢滩社区流量入口。</div>
+              <div class="insight">💡2.1亿套老房构筑了局改赛道的坚实基本盘，局部改造以低客单、高频次、快周转的特征，成为家居企业穿越周期、获取存量客流的最佳切入点。</div>
+              <div class="source-link">来源：<a href="http://www.zp1918.com/zpNews/NewsInfo_48075.html" target="_blank" rel="noopener noreferrer">zp1918.com</a></div>
+            </div>
+
+
+        <div class="section-header">
+          <span class="section-header-emoji">🧭</span>
+          <span class="section-header-title">发展启示</span>
+          <span class="section-header-desc">战略建议、转型方向、值得关注的信号</span>
+        </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-23 11:08</div>
+              <div class="section-title">出炉！2026年家居行业年度十大热词</div>
+              <div class="section-body">2026年家居行业年度十大热词之首为“存量为王”。住建部定调房地产进入存量时代，《中国定制家居行业发展白皮书》显示，2026年存量翻新需求占比达到<span class="hl">62.3%</span>，首次正式反超新房整装需求（占比不足<span class="hl">38%</span>）。这一历史性交叉点标志着行业彻底告别新房红利，全面进入存量博弈阶段。</div>
+              <div class="insight">💡“存量为王”不仅是热词更是生存法则，企业必须将存量房运营提升至公司级战略高度，全面重构面向存量客群的营销、产品与交付体系。</div>
+              <div class="source-link">来源：<a href="https://36kr.com/p/4124227649573128" target="_blank" rel="noopener noreferrer">36kr.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-24 20:35</div>
+              <div class="section-title">2027年房地产怎么干?住房城乡建设部最新定调_大河财立方</div>
+              <div class="section-body">住房城乡建设部最新定调2027年房地产工作，在防风险与保交付基本完成后，行业重心全面转向城市增长动力转换、高质量发展与挖掘内需潜力。推动房地产发展新模式基础制度平稳落地，要求企业摒弃旧有路径依赖，从单纯的“开发商”思维向“城市运营与内需服务”思维转变。</div>
+              <div class="insight">💡房地产底层逻辑重塑，家居企业必须摒弃“依附新房增量”的旧思维，将战略锚点转向“服务城市存量”与“激发内需潜力”，重构商业模式。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7722848106517152283/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+
+            <div class="news-section">
+              <span class="section-number">4</span>
+              <span class="section-category">发展启示</span>
+              <div class="section-meta">📅 2026-12-26 00:15</div>
+              <div class="section-title">21社论丨短期稳市场长期树规则，落脚应是“好房子”建设_21世纪经济报道</div>
+              <div class="section-body">全国住房城乡建设工作会议提出推动房地产高质量发展，供给端坚定不移控增量、分类施策去库存，制度端推动新模式基础制度落地。2026年商品房库存出现实质性改善，待售面积连续回落。短期稳市场与长期树规则并重，最终落脚于“好房子”建设，重塑行业长期发展规则。</div>
+              <div class="insight">💡“好房子”成为政策与市场的最终交汇点，家居企业需以“好房子”标准倒逼产品与服务升级，从拼规模转向拼品质、拼交付、拼长期主义。</div>
+              <div class="source-link">来源：<a href="http://m.toutiao.com/group/7723275911788757558/" target="_blank" rel="noopener noreferrer">toutiao.com</a></div>
+            </div>
+
+  </div>
+  <div class="footer">
+    <p>由 AI 自动生成 · 更新于 2026-12-26 09:19:44</p>
+    <p style="margin-top:4px;">新闻来自互联网搜索结果，仅供参考</p>
+  </div>
+</body>
+</html>
